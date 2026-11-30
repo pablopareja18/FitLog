@@ -1,12 +1,323 @@
 {
-  "actualizado": "2026-11-30T09:15",
+  "actualizado": "2026-11-30T09:20",
   "semana": "Semana del 30 nov",
   "inicio": "2026-11-30",
-  "nota": "Semana 2 de carga. Sube pierna (sentadilla, rumano, búlgara, extensión) y laterales en máquina. El resto se mantiene: la clave es no perder más de 2 reps entre series. Si una máquina no tiene el escalón indicado, usa el más cercano por encima. Apunta el RIR en todas las series. Descansos del martes más largos: respeta el temporizador.",
+  "nota": "Solo esta semana: martes espalda, miércoles pierna, jueves pecho. Semana 2 de carga. Sube pierna (sentadilla, rumano, búlgara, extensión) y laterales en máquina. El resto se mantiene: la clave es no perder más de 2 reps entre series. Si una máquina no tiene el escalón indicado, usa el más cercano por encima. Apunta el RIR en todas las series. Descansos del martes más largos: respeta el temporizador.",
   "sesiones": [
     {
-      "id": "martes",
+      "id": "viernes",
       "dia": 1,
+      "nombre": "Espalda y bíceps",
+      "ejercicios": [
+        {
+          "id": "jalon-pecho",
+          "descanso": 150,
+          "series": [
+            {
+              "kg": 65,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1"
+            },
+            {
+              "kg": 60,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 60,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            }
+          ]
+        },
+        {
+          "id": "remo-maquina",
+          "descanso": 150,
+          "nota": "Semana pasada 7-7 por debajo del mínimo. Si vuelves a no llegar a 8, la próxima semana bajamos",
+          "series": [
+            {
+              "kg": 80,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1"
+            },
+            {
+              "kg": 70,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 70,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            }
+          ]
+        },
+        {
+          "id": "c_mwpcc4zcgr1aki",
+          "descanso": 120,
+          "nota": "Si está ocupada, remo en T como la semana pasada",
+          "series": [
+            {
+              "kg": 55,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 55,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 55,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            }
+          ]
+        },
+        {
+          "id": "curl-predicador",
+          "descanso": 90,
+          "nota": "Las 3 series a 35: la 1ª a 40 te dejó en 9 las siguientes",
+          "series": [
+            {
+              "kg": 35,
+              "reps": [
+                10,
+                12
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 35,
+              "reps": [
+                10,
+                12
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 35,
+              "reps": [
+                10,
+                12
+              ],
+              "rir": "1-2"
+            }
+          ]
+        },
+        {
+          "id": "curl-martillo",
+          "descanso": 90,
+          "series": [
+            {
+              "kg": 12.5,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 12.5,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 12.5,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jueves",
+      "dia": 2,
+      "nombre": "Pierna",
+      "ejercicios": [
+        {
+          "id": "sentadilla",
+          "descanso": 180,
+          "series": [
+            {
+              "kg": 67.5,
+              "reps": [
+                5,
+                5
+              ],
+              "rir": "2-3"
+            },
+            {
+              "kg": 67.5,
+              "reps": [
+                5,
+                5
+              ],
+              "rir": "2-3"
+            },
+            {
+              "kg": 67.5,
+              "reps": [
+                5,
+                5
+              ],
+              "rir": "2-3"
+            }
+          ]
+        },
+        {
+          "id": "peso-muerto-rumano",
+          "descanso": 150,
+          "nota": "RIR 6 la semana pasada: margen de sobra",
+          "series": [
+            {
+              "kg": 67.5,
+              "reps": [
+                6,
+                6
+              ],
+              "rir": "2"
+            },
+            {
+              "kg": 67.5,
+              "reps": [
+                6,
+                6
+              ],
+              "rir": "2"
+            },
+            {
+              "kg": 67.5,
+              "reps": [
+                6,
+                6
+              ],
+              "rir": "2"
+            }
+          ]
+        },
+        {
+          "id": "sentadilla-bulgara",
+          "descanso": 120,
+          "series": [
+            {
+              "kg": 32,
+              "reps": [
+                6,
+                6
+              ],
+              "rir": "2"
+            },
+            {
+              "kg": 32,
+              "reps": [
+                6,
+                6
+              ],
+              "rir": "2"
+            }
+          ]
+        },
+        {
+          "id": "prensa",
+          "descanso": 120,
+          "nota": "Se queda en 80 (el peso que usaste). Las 3 series a 9",
+          "series": [
+            {
+              "kg": 80,
+              "reps": [
+                9,
+                9
+              ],
+              "rir": "2"
+            },
+            {
+              "kg": 80,
+              "reps": [
+                9,
+                9
+              ],
+              "rir": "2"
+            },
+            {
+              "kg": 80,
+              "reps": [
+                9,
+                9
+              ],
+              "rir": "2"
+            }
+          ]
+        },
+        {
+          "id": "extension-cuadriceps",
+          "descanso": 90,
+          "series": [
+            {
+              "kg": 37.5,
+              "reps": [
+                11,
+                11
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 37.5,
+              "reps": [
+                11,
+                11
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 37.5,
+              "reps": [
+                11,
+                11
+              ],
+              "rir": "1-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "martes",
+      "dia": 3,
       "nombre": "Pecho, hombro y tríceps",
       "ejercicios": [
         {
@@ -183,317 +494,6 @@
                 15
               ],
               "rir": "1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "jueves",
-      "dia": 3,
-      "nombre": "Pierna",
-      "ejercicios": [
-        {
-          "id": "sentadilla",
-          "descanso": 180,
-          "series": [
-            {
-              "kg": 67.5,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "2-3"
-            },
-            {
-              "kg": 67.5,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "2-3"
-            },
-            {
-              "kg": 67.5,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "2-3"
-            }
-          ]
-        },
-        {
-          "id": "peso-muerto-rumano",
-          "descanso": 150,
-          "nota": "RIR 6 la semana pasada: margen de sobra",
-          "series": [
-            {
-              "kg": 67.5,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "2"
-            },
-            {
-              "kg": 67.5,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "2"
-            },
-            {
-              "kg": 67.5,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "2"
-            }
-          ]
-        },
-        {
-          "id": "sentadilla-bulgara",
-          "descanso": 120,
-          "series": [
-            {
-              "kg": 32,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "2"
-            },
-            {
-              "kg": 32,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "2"
-            }
-          ]
-        },
-        {
-          "id": "prensa",
-          "descanso": 120,
-          "nota": "Se queda en 80 (el peso que usaste). Las 3 series a 9",
-          "series": [
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "2"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "2"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "2"
-            }
-          ]
-        },
-        {
-          "id": "extension-cuadriceps",
-          "descanso": 90,
-          "series": [
-            {
-              "kg": 37.5,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 37.5,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 37.5,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "1-2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "viernes",
-      "dia": 4,
-      "nombre": "Espalda y bíceps",
-      "ejercicios": [
-        {
-          "id": "jalon-pecho",
-          "descanso": 150,
-          "series": [
-            {
-              "kg": 65,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "remo-maquina",
-          "descanso": 150,
-          "nota": "Semana pasada 7-7 por debajo del mínimo. Si vuelves a no llegar a 8, la próxima semana bajamos",
-          "series": [
-            {
-              "kg": 80,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 70,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 70,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "c_mwpcc4zcgr1aki",
-          "descanso": 120,
-          "nota": "Si está ocupada, remo en T como la semana pasada",
-          "series": [
-            {
-              "kg": 55,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 55,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 55,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "curl-predicador",
-          "descanso": 90,
-          "nota": "Las 3 series a 35: la 1ª a 40 te dejó en 9 las siguientes",
-          "series": [
-            {
-              "kg": 35,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 35,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 35,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "curl-martillo",
-          "descanso": 90,
-          "series": [
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
             }
           ]
         }

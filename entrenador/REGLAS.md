@@ -6,6 +6,7 @@ Archivo de referencia para la revisión semanal automática. La app lee `program
 - Martes: Pecho, hombro y tríceps (`dia: 1`)
 - Jueves: Pierna (`dia: 3`)
 - Viernes: Espalda y bíceps (`dia: 4`). Sin press inclinado ni laterales: el martes ya cubre pecho y hombro.
+- Si una semana se cambian los días (lo indica la nota), la semana siguiente vuelve al reparto habitual martes/jueves/viernes salvo que se diga otra cosa.
 - `dia`: 0 = lunes … 6 = domingo. Mantener los `id` de sesión `martes`, `jueves`, `viernes` (el historial se agrupa por ellos).
 
 ## Descansos
