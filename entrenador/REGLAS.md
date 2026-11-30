@@ -5,8 +5,11 @@ Archivo de referencia para la revisión semanal automática. La app lee `program
 ## Semana tipo
 - Martes: Pecho, hombro y tríceps (`dia: 1`)
 - Jueves: Pierna (`dia: 3`)
-- Viernes: Espalda y bíceps, con press inclinado y laterales (`dia: 4`)
+- Viernes: Espalda y bíceps (`dia: 4`). Sin press inclinado ni laterales: el martes ya cubre pecho y hombro.
 - `dia`: 0 = lunes … 6 = domingo. Mantener los `id` de sesión `martes`, `jueves`, `viernes` (el historial se agrupa por ellos).
+
+## Descansos
+- Martes: press 180 s, contractor y tríceps 120 s, laterales 90 s. Si entre series se pierden más de 2 reps, alargar el descanso antes de bajar peso.
 
 ## Cómo progresar
 - Doble progresión. Cuando en un ejercicio se completa el tope del rango en todas las series con el RIR pedido, la semana siguiente se sube el peso:
