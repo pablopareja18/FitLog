@@ -1,0 +1,217 @@
+{
+  "fecha": "2026-12-01",
+  "sesion": "Espalda y bíceps",
+  "rutina": "coach_viernes",
+  "programa": "2026-11-30T09:20",
+  "duracionMin": 44,
+  "notas": "",
+  "ejercicios": [
+    {
+      "id": "jalon-pecho",
+      "nombre": "Jalón al pecho",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 65,
+          "min": 8,
+          "max": 10,
+          "rir": "1"
+        },
+        {
+          "kg": 60,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        },
+        {
+          "kg": 60,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 65,
+          "reps": 8,
+          "rir": 1
+        },
+        {
+          "tipo": "N",
+          "kg": 60,
+          "reps": 8,
+          "rir": 2
+        },
+        {
+          "tipo": "N",
+          "kg": 60,
+          "reps": 8,
+          "rir": 1
+        }
+      ]
+    },
+    {
+      "id": "remo-maquina",
+      "nombre": "Remo en máquina",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 80,
+          "min": 8,
+          "max": 10,
+          "rir": "1"
+        },
+        {
+          "kg": 70,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        },
+        {
+          "kg": 70,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 80,
+          "reps": 8,
+          "rir": 0
+        },
+        {
+          "tipo": "N",
+          "kg": 70,
+          "reps": 8,
+          "rir": 1
+        },
+        {
+          "tipo": "N",
+          "kg": 70,
+          "reps": 8,
+          "rir": 0
+        }
+      ]
+    },
+    {
+      "id": "remo-pecho-apoyado",
+      "nombre": "Remo con pecho apoyado",
+      "notas": "",
+      "objetivo": null,
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 50,
+          "reps": 10,
+          "rir": 2
+        },
+        {
+          "tipo": "N",
+          "kg": 50,
+          "reps": 10,
+          "rir": 2
+        },
+        {
+          "tipo": "N",
+          "kg": 50,
+          "reps": 10,
+          "rir": 1
+        }
+      ]
+    },
+    {
+      "id": "curl-predicador",
+      "nombre": "Curl predicador",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 35,
+          "min": 10,
+          "max": 12,
+          "rir": "1-2"
+        },
+        {
+          "kg": 35,
+          "min": 10,
+          "max": 12,
+          "rir": "1-2"
+        },
+        {
+          "kg": 35,
+          "min": 10,
+          "max": 12,
+          "rir": "1-2"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 35,
+          "reps": 10,
+          "rir": 2
+        },
+        {
+          "tipo": "N",
+          "kg": 35,
+          "reps": 10,
+          "rir": 0
+        },
+        {
+          "tipo": "N",
+          "kg": 35,
+          "reps": 8,
+          "rir": 0
+        }
+      ]
+    },
+    {
+      "id": "curl-martillo",
+      "nombre": "Curl martillo",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 12.5,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        },
+        {
+          "kg": 12.5,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        },
+        {
+          "kg": 12.5,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 12.5,
+          "reps": 10,
+          "rir": 1
+        },
+        {
+          "tipo": "N",
+          "kg": 12.5,
+          "reps": 8,
+          "rir": 0
+        },
+        {
+          "tipo": "N",
+          "kg": 12.5,
+          "reps": 8,
+          "rir": 0
+        }
+      ]
+    }
+  ],
+  "resumen": "FitLog · Espalda y bíceps · martes, 1/12/2026 · 44 min\n- Jalón al pecho: 65×8 RIR1, 60×8 RIR2, 60×8 RIR1\n- Remo en máquina: 80×8 RIR0, 70×8 RIR1, 70×8 RIR0\n- Remo con pecho apoyado: 50×10 RIR2, 50×10 RIR2, 50×10 RIR1\n- Curl predicador: 35×10 RIR2, 35×10 RIR0, 35×8 RIR0\n- Curl martillo: 12,5×10 RIR1, 12,5×8 RIR0, 12,5×8 RIR0"
+}
