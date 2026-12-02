@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-02T10:10",
+  "actualizado": "2026-12-02T10:20",
   "semana": "Semana del 30 nov",
   "inicio": "2026-11-30",
   "nota": "Solo esta semana: martes espalda, miércoles pierna, jueves pecho. Semana 2 de carga. Sube pierna (sentadilla, rumano, búlgara, extensión) y laterales en máquina. El resto se mantiene: la clave es no perder más de 2 reps entre series. Si una máquina no tiene el escalón indicado, usa el más cercano por encima. Apunta el RIR en todas las series. Descansos del martes más largos: respeta el temporizador.",
@@ -174,38 +174,39 @@
           "descanso": 180,
           "series": [
             {
-              "kg": 67.5,
+              "kg": 70,
               "reps": [
                 5,
                 5
               ],
-              "rir": "2-3"
+              "rir": "2"
             },
             {
-              "kg": 67.5,
+              "kg": 70,
               "reps": [
                 5,
                 5
               ],
-              "rir": "2-3"
+              "rir": "2"
             },
             {
-              "kg": 67.5,
+              "kg": 70,
               "reps": [
                 5,
                 5
               ],
-              "rir": "2-3"
+              "rir": "2"
             }
-          ]
+          ],
+          "nota": "Vuelta a tu peso de noviembre (4x5 con 70 kg)"
         },
         {
           "id": "peso-muerto-rumano",
           "descanso": 150,
-          "nota": "RIR 6 la semana pasada: margen de sobra",
+          "nota": "La semana pasada RIR 6 con 65 kg",
           "series": [
             {
-              "kg": 67.5,
+              "kg": 72.5,
               "reps": [
                 6,
                 6
@@ -213,7 +214,7 @@
               "rir": "2"
             },
             {
-              "kg": 67.5,
+              "kg": 72.5,
               "reps": [
                 6,
                 6
@@ -221,7 +222,7 @@
               "rir": "2"
             },
             {
-              "kg": 67.5,
+              "kg": 72.5,
               "reps": [
                 6,
                 6
