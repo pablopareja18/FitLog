@@ -10,6 +10,8 @@ Archivo de referencia para la revisión semanal automática. La app lee `program
 - `dia`: 0 = lunes … 6 = domingo. Mantener los `id` de sesión `martes`, `jueves`, `viernes` (el historial se agrupa por ellos).
 
 ## Descansos
+- Espalda: remo en T (`remo-t`) en lugar del remo abierto. Si el remo en T está ocupado, lo sustituye por remo con pecho apoyado (`remo-pecho-apoyado`): trátalos como el mismo hueco al progresar.
+- Curls: 120 s de descanso.
 - Martes: press 180 s, contractor y tríceps 120 s, laterales 90 s. Si entre series se pierden más de 2 reps, alargar el descanso antes de bajar peso.
 
 ## Cómo progresar

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-30T09:20",
+  "actualizado": "2026-12-02T10:10",
   "semana": "Semana del 30 nov",
   "inicio": "2026-11-30",
   "nota": "Solo esta semana: martes espalda, miércoles pierna, jueves pecho. Semana 2 de carga. Sube pierna (sentadilla, rumano, búlgara, extensión) y laterales en máquina. El resto se mantiene: la clave es no perder más de 2 reps entre series. Si una máquina no tiene el escalón indicado, usa el más cercano por encima. Apunta el RIR en todas las series. Descansos del martes más largos: respeta el temporizador.",
@@ -71,12 +71,20 @@
           ]
         },
         {
-          "id": "c_mwpcc4zcgr1aki",
-          "descanso": 120,
-          "nota": "Si está ocupada, remo en T como la semana pasada",
+          "id": "remo-t",
+          "descanso": 150,
+          "nota": "Si está ocupado, remo con pecho apoyado (50 kg, 3x10 la última vez)",
           "series": [
             {
-              "kg": 55,
+              "kg": 50,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1"
+            },
+            {
+              "kg": 45,
               "reps": [
                 8,
                 10
@@ -84,15 +92,7 @@
               "rir": "1-2"
             },
             {
-              "kg": 55,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 55,
+              "kg": 45,
               "reps": [
                 8,
                 10
@@ -103,7 +103,7 @@
         },
         {
           "id": "curl-predicador",
-          "descanso": 90,
+          "descanso": 120,
           "nota": "Las 3 series a 35: la 1ª a 40 te dejó en 9 las siguientes",
           "series": [
             {
@@ -134,7 +134,7 @@
         },
         {
           "id": "curl-martillo",
-          "descanso": 90,
+          "descanso": 120,
           "series": [
             {
               "kg": 12.5,
