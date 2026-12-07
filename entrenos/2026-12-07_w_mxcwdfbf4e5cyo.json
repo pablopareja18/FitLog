@@ -1,0 +1,262 @@
+{
+  "fecha": "2026-12-07",
+  "sesion": "Pecho, hombro y tríceps",
+  "rutina": "coach_martes",
+  "programa": "2026-12-06T19:37",
+  "duracionMin": 85,
+  "notas": "",
+  "ejercicios": [
+    {
+      "id": "press-pecho-maquina",
+      "nombre": "Press de pecho en máquina",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 90,
+          "min": 8,
+          "max": 10,
+          "rir": "1"
+        },
+        {
+          "kg": 75,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        },
+        {
+          "kg": 75,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 95,
+          "reps": 10,
+          "rir": 0
+        },
+        {
+          "tipo": "N",
+          "kg": 95,
+          "reps": 7,
+          "rir": 0
+        },
+        {
+          "tipo": "N",
+          "kg": 80,
+          "reps": 8,
+          "rir": 1
+        }
+      ]
+    },
+    {
+      "id": "press-inclinado-maquina",
+      "nombre": "Press inclinado en máquina",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 60,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        },
+        {
+          "kg": 60,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        },
+        {
+          "kg": 60,
+          "min": 8,
+          "max": 10,
+          "rir": "1-2"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 70,
+          "reps": 10,
+          "rir": 1
+        },
+        {
+          "tipo": "N",
+          "kg": 70,
+          "reps": 7,
+          "rir": 0
+        },
+        {
+          "tipo": "N",
+          "kg": 60,
+          "reps": 7,
+          "rir": 0
+        }
+      ]
+    },
+    {
+      "id": "contractor-pecho",
+      "nombre": "Contractor de pecho",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 47,
+          "min": 8,
+          "max": 12,
+          "rir": "1-2"
+        },
+        {
+          "kg": 47,
+          "min": 8,
+          "max": 12,
+          "rir": "1-2"
+        },
+        {
+          "kg": 47,
+          "min": 8,
+          "max": 12,
+          "rir": "1-2"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 47,
+          "reps": 13,
+          "rir": 1
+        },
+        {
+          "tipo": "N",
+          "kg": 47,
+          "reps": 8,
+          "rir": 0
+        },
+        {
+          "tipo": "N",
+          "kg": 47,
+          "reps": 8,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "id": "elevaciones-laterales",
+      "nombre": "Elevaciones laterales",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 10,
+          "min": 12,
+          "max": 15,
+          "rir": "1"
+        },
+        {
+          "kg": 10,
+          "min": 12,
+          "max": 15,
+          "rir": "1"
+        },
+        {
+          "kg": 10,
+          "min": 12,
+          "max": 15,
+          "rir": "1"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 10,
+          "reps": 14,
+          "rir": 1
+        },
+        {
+          "tipo": "N",
+          "kg": 10,
+          "reps": 12,
+          "rir": 1
+        },
+        {
+          "tipo": "N",
+          "kg": 10,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "id": "extension-triceps-polea",
+      "nombre": "Extensión de tríceps en polea",
+      "notas": "",
+      "objetivo": [
+        {
+          "kg": 60,
+          "min": 10,
+          "max": 15,
+          "rir": "1"
+        },
+        {
+          "kg": 60,
+          "min": 10,
+          "max": 15,
+          "rir": "1"
+        },
+        {
+          "kg": 60,
+          "min": 10,
+          "max": 15,
+          "rir": "1"
+        }
+      ],
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 60,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "tipo": "N",
+          "kg": 60,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "tipo": "N",
+          "kg": 60,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "id": "elevaciones-laterales-polea",
+      "nombre": "Elevaciones laterales en polea",
+      "notas": "",
+      "objetivo": null,
+      "series": [
+        {
+          "tipo": "N",
+          "kg": 9.1,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "tipo": "N",
+          "kg": 9.1,
+          "reps": 18,
+          "rir": null
+        },
+        {
+          "tipo": "N",
+          "kg": 9.1,
+          "reps": 16,
+          "rir": null
+        }
+      ]
+    }
+  ],
+  "resumen": "FitLog · Pecho, hombro y tríceps · lunes, 7/12/2026 · 85 min\n- Press de pecho en máquina: 95×10 RIR0, 95×7 RIR0, 80×8 RIR1\n- Press inclinado en máquina: 70×10 RIR1, 70×7 RIR0, 60×7 RIR0\n- Contractor de pecho: 47×13 RIR1, 47×8 RIR0, 47×8\n- Elevaciones laterales: 10×14 RIR1, 10×12 RIR1, 10×12\n- Extensión de tríceps en polea: 60×12, 60×12, 60×12\n- Elevaciones laterales en polea: 9,1×12, 9,1×18, 9,1×16"
+}
