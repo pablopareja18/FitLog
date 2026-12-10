@@ -16,6 +16,8 @@ Archivo de referencia para la revisión semanal automática. La app lee `program
 - Espalda y bíceps: sin press inclinado ni laterales, que ya van en pecho.
 - Si una semana se cambian los días (lo indica la nota), la siguiente vuelve al patrón A/B que le toque por fecha salvo que se diga otra cosa.
 - `dia`: 0 = lunes … 6 = domingo.
+- Semana de carrera (Santa Pola 24 ene = semana B del 18 ene; Elche 11 abr): la sesión de pierna ligera es la del martes (antes jueves).
+- Los `id` `martes`, `jueves` y `viernes` se mantienen; `martes-2` y `viernes-2` solo se añaden como segunda sesión de su tipo.
 - Al progresar con dos sesiones del mismo tipo en la semana: sube solo si cumple el tope del rango con el RIR pedido en la última sesión de ese tipo y no falló el mínimo en la otra. Las semanas con una sola sesión de un tipo cuentan igual que antes.
 - Sesiones de unos 60-75 min. Con pecho o espalda dos veces por semana, no añadir series: si una sesión pasa de 80 min, recortar antes que sumar.
 
