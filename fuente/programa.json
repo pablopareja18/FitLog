@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-13T19:45",
+  "actualizado": "2026-12-15T12:20",
   "semana": "Semana del 14 dic",
   "inicio": "2026-12-14",
-  "nota": "Semana A del nuevo reparto de 4 días: lunes pecho, martes pierna, jueves espalda, viernes pecho (las dos de pecho iguales). Semana 4 de carga. Pierna vuelve tras casi 3 semanas: pesos programados a RIR 3. Se ajustan a lo que hiciste: press 95/80, inclinado 70/60, remo en máquina 75/65, remo en T 40. Fuera las laterales en máquina: el pecho duró 85 min y ahora va dos veces. Descarga prevista la semana del 21 o 28 dic.",
+  "nota": "Semana de descarga (2 días): martes pecho y jueves espalda. Sin pierna ni segundo día de pecho. 2 series por ejercicio, unos 85 % del peso y RIR 3: tiene que salir fácil. La semana que viene se vuelve a cargar.",
   "sesiones": [
     {
       "id": "martes",
-      "dia": 0,
+      "dia": 1,
       "nombre": "Pecho, hombro y tríceps",
       "ejercicios": [
         {
@@ -161,160 +161,6 @@
                 15
               ],
               "rir": "1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "jueves",
-      "dia": 1,
-      "nombre": "Pierna",
-      "ejercicios": [
-        {
-          "id": "sentadilla",
-          "descanso": 180,
-          "nota": "Vuelta tras casi 3 semanas sin pierna: 70 kg pero a RIR 3. Última: 65x5x3 a RIR 3 (26 nov)",
-          "series": [
-            {
-              "kg": 70,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 70,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 70,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "peso-muerto-rumano",
-          "descanso": 150,
-          "nota": "Última 65x6x3 a RIR 6. 72,5 a RIR 3 esta semana",
-          "series": [
-            {
-              "kg": 72.5,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 72.5,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 72.5,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "sentadilla-bulgara",
-          "descanso": 120,
-          "nota": "RIR 3 esta semana (última 30x6x2)",
-          "series": [
-            {
-              "kg": 32,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 32,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "prensa",
-          "descanso": 120,
-          "nota": "Última 8-10-10 a 80",
-          "series": [
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "2-3"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "2-3"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "2-3"
-            }
-          ]
-        },
-        {
-          "id": "extension-cuadriceps",
-          "descanso": 90,
-          "nota": "Última 35x12x3; RIR 2 esta semana",
-          "series": [
-            {
-              "kg": 37.5,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "2"
-            },
-            {
-              "kg": 37.5,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "2"
-            },
-            {
-              "kg": 37.5,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "2"
             }
           ]
         }
@@ -328,46 +174,36 @@
         {
           "id": "jalon-pecho",
           "descanso": 150,
-          "nota": "10 dic 8-8-8, las tres a RIR 0. Mismo peso: corta en RIR 1 y busca 9-10",
           "series": [
             {
-              "kg": 65,
+              "kg": 55,
               "reps": [
                 8,
                 10
               ],
-              "rir": "1"
+              "rir": "3"
             },
             {
-              "kg": 60,
+              "kg": 55,
               "reps": [
                 8,
                 10
               ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
+              "rir": "3"
             }
           ]
         },
         {
           "id": "remo-maquina",
           "descanso": 150,
-          "nota": "Baja a 75/65: el 80x8 salió con técnica regular y las otras dos acabaron en 50. Técnica limpia y 8-10",
           "series": [
             {
-              "kg": 75,
+              "kg": 65,
               "reps": [
                 8,
                 10
               ],
-              "rir": "1"
+              "rir": "3"
             },
             {
               "kg": 65,
@@ -375,270 +211,73 @@
                 8,
                 10
               ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 65,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
+              "rir": "3"
             }
           ]
         },
         {
           "id": "remo-t",
           "descanso": 150,
-          "nota": "Peso real de trabajo 40 (10 dic 40x8 x2). 3x10 antes de subir. Si está ocupado, remo con pecho apoyado",
           "series": [
             {
-              "kg": 40,
+              "kg": 35,
               "reps": [
                 8,
                 10
               ],
-              "rir": "1-2"
+              "rir": "3"
             },
             {
-              "kg": 40,
+              "kg": 35,
               "reps": [
                 8,
                 10
               ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 40,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
+              "rir": "3"
             }
           ]
         },
         {
           "id": "curl-predicador",
           "descanso": 120,
-          "nota": "10 dic 10-10-10 (RIR 3-1-0). Mismo peso; 12 en las 3 para subir. 120 s",
           "series": [
             {
-              "kg": 35,
+              "kg": 30,
               "reps": [
                 10,
                 12
               ],
-              "rir": "1-2"
+              "rir": "3"
             },
             {
-              "kg": 35,
+              "kg": 30,
               "reps": [
                 10,
                 12
               ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 35,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "1-2"
+              "rir": "3"
             }
           ]
         },
         {
           "id": "curl-martillo",
           "descanso": 120,
-          "nota": "10 dic 10-9-8. Mismo peso; busca 10 en las 3",
-          "series": [
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "martes-2",
-      "dia": 4,
-      "nombre": "Pecho, hombro y tríceps",
-      "ejercicios": [
-        {
-          "id": "press-pecho-maquina",
-          "descanso": 180,
-          "nota": "7 dic: 95x10 y 95x7 (las dos a RIR 0), 80x8. Top set a 95 cortando en RIR 1 real; las de 80 tienen que llegar a 10 para subir",
-          "series": [
-            {
-              "kg": 95,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "press-inclinado-maquina",
-          "descanso": 180,
-          "nota": "7 dic: 70x10, 70x7, 60x7. Una serie a 70 y dos a 60 buscando 8-10; 180 s completos",
-          "series": [
-            {
-              "kg": 70,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "contractor-pecho",
-          "descanso": 120,
-          "nota": "7 dic 13-8-8: la 1ª a RIR 1-2, no más, para no perder 5 reps. No abras más allá de la línea del pecho",
-          "series": [
-            {
-              "kg": 47,
-              "reps": [
-                8,
-                12
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 47,
-              "reps": [
-                8,
-                12
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 47,
-              "reps": [
-                8,
-                12
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "elevaciones-laterales",
-          "descanso": 90,
-          "nota": "7 dic 14-12-12. Cuando hagas 3x15 con técnica limpia subimos",
           "series": [
             {
               "kg": 10,
               "reps": [
-                12,
-                15
+                8,
+                10
               ],
-              "rir": "1"
+              "rir": "3"
             },
             {
               "kg": 10,
               "reps": [
-                12,
-                15
+                8,
+                10
               ],
-              "rir": "1"
-            },
-            {
-              "kg": 10,
-              "reps": [
-                12,
-                15
-              ],
-              "rir": "1"
-            }
-          ]
-        },
-        {
-          "id": "extension-triceps-polea",
-          "descanso": 120,
-          "nota": "7 dic 12-12-12 (sin RIR). Busca 13-15 y apunta el RIR",
-          "series": [
-            {
-              "kg": 60,
-              "reps": [
-                10,
-                15
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                10,
-                15
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                10,
-                15
-              ],
-              "rir": "1"
+              "rir": "3"
             }
           ]
         }
