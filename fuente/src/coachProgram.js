@@ -229,3 +229,28 @@ export function queueUpload(id) {
 
 // Si se borra o cambia de fecha algo ya subido, se borra también su archivo en el repositorio
 export function queueRemoteDelete(path) { setQueue([...getQueue().filter(x => x !== `del:${path}`), `del:${path}`]); return flushUploads(); }
+
+// ---------- Pesos de la báscula (Zepp Life → Salud → Atajos → carpeta pesos/ del repositorio) ----------
+// Cada archivo se llama AAAA-MM-DD_71,4.json (o 71.4): la fecha y el peso van en el nombre.
+export async function syncWeights() {
+  if (!getToken()) return 0;
+  try {
+    const r = await api('contents/pesos');
+    if (!r.ok) return 0;
+    const files = await r.json();
+    if (!Array.isArray(files)) return 0;
+    const found = {};
+    files.forEach(f => {
+      const m = decodeURIComponent(f.name || '').match(/^(\d{4}-\d{2}-\d{2})[_ ](\d{2,3}(?:[.,]\d+)?)/);
+      if (!m) return;
+      const kg = Math.round(parseFloat(m[2].replace(',', '.')) * 10) / 10;
+      if (kg > 30 && kg < 250) found[m[1]] = kg; // si hay varias el mismo día, se queda la última de la lista
+    });
+    const s = getState();
+    const have = new Set(s.bodyLog.map(b => b.date));
+    const add = Object.entries(found).filter(([d]) => !have.has(d)).map(([date, weight]) => ({ date, weight, source: 'bascula' }));
+    if (!add.length) return 0;
+    setState(x => ({ ...x, bodyLog: [...x.bodyLog, ...add].sort((a, b) => a.date.localeCompare(b.date)) }));
+    return add.length;
+  } catch (e) { return 0; }
+}

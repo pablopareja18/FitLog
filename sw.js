@@ -1,5 +1,5 @@
 // FitLog service worker: red primero con límite de 3 s (con mala cobertura abre la copia guardada)
-const CACHE = 'fitlog-mxx7hw3o';
+const CACHE = 'fitlog-mxx7ubar';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => {

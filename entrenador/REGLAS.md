@@ -1,6 +1,6 @@
 # Reglas del entrenador (FitLog)
 
-Archivo de referencia para la revisión semanal automática. La app lee `programa.json` (raíz del repo) y sube cada entreno de fuerza a `entrenos/AAAA-MM-DD_<id>.json` y cada salida de montaña a `actividades/AAAA-MM-DD_<id>.json` (tipo trail o ruta, km, desnivel +/−, duración, RPE 1-10 y notas; sin GPS).
+Archivo de referencia para la revisión semanal automática. La app lee `programa.json` (raíz del repo) y sube cada entreno de fuerza a `entrenos/AAAA-MM-DD_<id>.json` la báscula deja el peso en `pesos/AAAA-MM-DD_71,4.json` (fecha y kg en el nombre del archivo), y cada salida de montaña a `actividades/AAAA-MM-DD_<id>.json` (tipo trail o ruta, km, desnivel +/−, duración, RPE 1-10 y notas; sin GPS).
 
 ## Semana tipo (desde el 4 ene 2027)
 3 días, todas las semanas igual. Se acaban los microciclos A/B de 4 días y el segundo día de pecho: no volver a programar 4 días ni sesiones `martes-2` / `viernes-2`.

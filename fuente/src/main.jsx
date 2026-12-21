@@ -11,7 +11,7 @@ import { ProfileTab, Onboarding } from './screens/Profile.jsx';
 import { ExerciseDetail } from './screens/ExerciseDetail.jsx';
 import { PlanWizard, PlanDetail } from './screens/Plan.jsx';
 import { ActiveWorkout, MiniWorkoutBar } from './screens/ActiveWorkout.jsx';
-import { syncProgram, flushUploads } from './coachProgram.js';
+import { syncProgram, flushUploads, syncWeights } from './coachProgram.js';
 import { ActivityDetail } from './screens/Mountain.jsx';
 import { BodyTab } from './screens/Body.jsx';
 import { migratePhotos, askPersistent } from './photoStore.js';
@@ -49,7 +49,7 @@ function App() {
   const [summary, setSummary] = useState(null);
 
   useEffect(() => {
-    const sync = () => (flushUploads(), syncProgram()).then(p => { if (p) toast(`Programa actualizado por tu entrenador${p.semana ? ` · ${p.semana}` : ''}`, 'default', 3500); });
+    const sync = () => (flushUploads(), syncWeights().then(n => n && toast(n === 1 ? 'Peso de la báscula añadido' : `${n} pesos de la báscula añadidos`)), syncProgram()).then(p => { if (p) toast(`Programa actualizado por tu entrenador${p.semana ? ` · ${p.semana}` : ''}`, 'default', 3500); });
     sync();
     migratePhotos().catch(() => {});
     askPersistent();

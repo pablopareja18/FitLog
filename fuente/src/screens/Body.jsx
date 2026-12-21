@@ -27,7 +27,7 @@ export function BodyTab() {
   const lastW = body[body.length - 1];
   const photos = [...s.photos].sort((a, b) => b.date.localeCompare(a.date));
   const days = lastW ? Math.round((Date.parse(todayISO()) - Date.parse(lastW.date)) / 86400000) : null;
-  const d30 = (() => { if (!lastW) return null; const ref = body.filter(b => b.date <= todayISO()).find(b => Date.parse(lastW.date) - Date.parse(b.date) <= 35 * 86400000); return lastW && ref && ref !== lastW ? lastW.weight - ref.weight : null; })();
+  const d30 = (() => { if (!lastW) return null; const ref = body.filter(b => b.date <= todayISO()).find(b => Date.parse(lastW.date) - Date.parse(b.date) <= 35 * 86400000); return lastW && ref && ref !== lastW ? { d: lastW.weight - ref.weight, date: ref.date } : null; })();
 
   const addPhoto = async e => {
     const f = e.target.files && e.target.files[0];
@@ -55,8 +55,8 @@ export function BodyTab() {
               <>
                 <div className="row-between">
                   <div><div className="big-number">{fmtNum(toUnit(lastW.weight, unit), 1)}<span className="unit"> {unit}</span></div>
-                    <div className={`small ${days > 10 ? 'warn-text' : 'muted'}`}>{fmtDate(lastW.date)}{days > 10 ? ` · hace ${days} días` : ''}</div></div>
-                  {d30 !== null && <span className="pill">{d30 >= 0 ? '+' : ''}{fmtNum(toUnit(d30, unit), 1)} {unit} en ~1 mes</span>}
+                    <div className={`small ${days > 10 ? 'warn-text' : 'muted'}`}>{fmtDate(lastW.date)}{lastW.source === 'bascula' ? ' · báscula' : ''}{days > 10 ? ` · hace ${days} días` : ''}</div></div>
+                  {d30 && <span className="pill">{d30.d >= 0 ? '+' : ''}{fmtNum(toUnit(d30.d, unit), 1)} {unit} desde {fmtDate(d30.date)}</span>}
                 </div>
                 {body.length >= 2 && <div className="mt12"><TrendChart data={body.slice(-40).map(b => ({ date: b.date, value: Math.round(toUnit(b.weight, unit) * 10) / 10 }))} xMode="date" fit height={150} format={v => `${fmtNum(v, 1)} ${unit}`} axisFormat={v => fmtNum(v, 0)} /></div>}
                 <div className="mt8">
