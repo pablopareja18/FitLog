@@ -5,6 +5,7 @@ import { TopBar, Section, Sheet, toast, confirmDialog } from '../ui.jsx';
 import { TrendChart } from '../charts.jsx';
 import { fmtNum, fmtDate, toUnit, fromUnit, parseNum, todayISO, uid, compressImage } from '../utils.js';
 import { putPhoto, getPhoto, deletePhoto } from '../photoStore.js';
+import { bmr, ageOn, exerciseLastDays, bodyKg } from '../energy.js';
 
 const POSES = [{ value: 'frente', label: 'Frente' }, { value: 'perfil', label: 'Perfil' }, { value: 'espalda', label: 'Espalda' }];
 
@@ -100,6 +101,8 @@ export function BodyTab() {
           )}
         </Section>
 
+        <EnergySection />
+
         <Section title="Nutrición">
           <div className="card soon-card">
             <div className="row-gap"><span className="act-badge"><Icon name="flame" size={18} /></span><div className="row-title">Próximamente</div></div>
@@ -152,6 +155,68 @@ export function WeightSheet({ open, onClose, unit, last }) {
           <label className="field"><span>Peso ({unit})</span><input className="input" inputMode="decimal" value={v} onChange={e => setV(e.target.value)} autoFocus /></label>
           <label className="field"><span>Fecha</span><input className="input" type="date" value={date} max={todayISO()} onChange={e => setDate(e.target.value)} /></label>
         </div>
+        <button className="btn btn-primary btn-block" onClick={save}>Guardar</button>
+      </div>
+    </Sheet>
+  );
+}
+
+// Gasto energético: basal (Mifflin-St Jeor) + ejercicio registrado
+function EnergySection() {
+  const s = useStore();
+  const [edit, setEdit] = useState(false);
+  const p = s.settings.body || {};
+  const base = bmr(s);
+  const ex = exerciseLastDays(s, 7);
+  const daily = base ? Math.round(base * 1.2) : null; // vida diaria con poca actividad, sin contar el ejercicio
+  return (
+    <Section title="Gasto energético" action={<button className="text-btn" onClick={() => setEdit(true)}><Icon name="edit" size={16} /> Datos</button>}>
+      <div className="card">
+        {base ? (
+          <>
+            <div className="stat-grid">
+              <div><div className="ws-v">{base}</div><div className="ws-k">kcal basal / día</div></div>
+              <div><div className="ws-v">{ex.perDay}</div><div className="ws-k">kcal ejercicio / día (media 7 días)</div></div>
+              <div><div className="ws-v">{daily}</div><div className="ws-k">basal + vida diaria (×1,2)</div></div>
+              <div><div className="ws-v accent-text">{daily + ex.perDay}</div><div className="ws-k">gasto total estimado / día</div></div>
+            </div>
+            <div className="muted small mt12">Basal con la fórmula de Mifflin-St Jeor ({fmtNum(bodyKg(s), 1)} kg, {p.heightCm} cm, {ageOn(p.birth)} años). Ejercicio: últimos 7 días ({ex.total} kcal), con las kcal del reloj cuando las hay y estimadas en el resto. Es una aproximación de ±10-15 %.</div>
+          </>
+        ) : (
+          <>
+            <div className="muted small">Para calcular tu gasto basal faltan {!bodyKg(s) ? 'tu peso, ' : ''}altura, fecha de nacimiento y sexo. Se guardan solo en este móvil.</div>
+            <button className="btn btn-primary btn-block mt12" onClick={() => setEdit(true)}>Completar datos</button>
+          </>
+        )}
+      </div>
+      <BodyDataSheet open={edit} onClose={() => setEdit(false)} />
+    </Section>
+  );
+}
+
+function BodyDataSheet({ open, onClose }) {
+  const s = useStore();
+  const p = s.settings.body || {};
+  const [h, setH] = useState(''); const [b, setB] = useState(''); const [sex, setSex] = useState('h');
+  useEffect(() => { if (open) { setH(p.heightCm ? String(p.heightCm) : ''); setB(p.birth || ''); setSex(p.sex || 'h'); } }, [open]);
+  const save = () => {
+    let cm = parseNum(h); if (cm > 0 && cm < 3) cm = cm * 100; // admite 1,68
+    if (!(cm > 120 && cm < 230)) return toast('Pon una altura válida en cm', 'error');
+    if (!b) return toast('Pon tu fecha de nacimiento', 'error');
+    setState(x => ({ ...x, settings: { ...x.settings, body: { heightCm: Math.round(cm), birth: b, sex } } }));
+    toast('Datos guardados'); onClose();
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title="Tus datos">
+      <div className="form">
+        <div className="grid2">
+          <label className="field"><span>Altura (cm)</span><input className="input" inputMode="decimal" placeholder="168" value={h} onChange={e => setH(e.target.value)} /></label>
+          <label className="field"><span>Nacimiento</span><input className="input" type="date" value={b} max={todayISO()} onChange={e => setB(e.target.value)} /></label>
+        </div>
+        <div className="seg-row">
+          {[['h', 'Hombre'], ['m', 'Mujer']].map(([v, l]) => <button key={v} className={`chip ${sex === v ? 'on' : ''}`} onClick={() => setSex(v)}>{l}</button>)}
+        </div>
+        <div className="muted small">El peso se toma del último registro de esta pantalla.</div>
         <button className="btn btn-primary btn-block" onClick={save}>Guardar</button>
       </div>
     </Sheet>

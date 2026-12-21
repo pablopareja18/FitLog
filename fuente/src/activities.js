@@ -77,7 +77,7 @@ export function parseGPX(text) {
 }
 
 export function newActivity(patch = {}) {
-  return { id: uid('a_'), type: 'trail', date: null, name: '', duration: null, moving: null, km: null, gain: null, loss: null, maxEle: null, rpe: null, notes: '', source: 'manual', ...patch };
+  return { id: uid('a_'), type: 'trail', date: null, name: '', duration: null, moving: null, km: null, gain: null, loss: null, maxEle: null, kcal: null, rpe: null, notes: '', source: 'manual', ...patch };
 }
 
 export const paceText = a => (a.km > 0 && (a.moving || a.duration)) ? (() => { const s = (a.moving || a.duration) / a.km; return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')} /km`; })() : null;
@@ -89,6 +89,28 @@ export function activityPayload(a) {
     duracionMin: a.duration ? Math.round(a.duration / 60) : null,
     movimientoMin: a.moving ? Math.round(a.moving / 60) : null,
     km: a.km, desnivelPositivo: a.gain, desnivelNegativo: a.loss, altitudMax: a.maxEle,
-    rpe: a.rpe, notas: a.notes || '', origen: a.source,
+    kcal: a.kcal || null, rpe: a.rpe, notas: a.notes || '', origen: a.source,
+  };
+}
+
+// Exportación JSON de Suunto (DeviceLog.Header): trae las kcal medidas por el reloj (Energy en julios)
+export function parseSuuntoJSON(text) {
+  let d;
+  try { d = JSON.parse(text); } catch (e) { throw new Error('El archivo no es un JSON válido'); }
+  const h = d && d.DeviceLog && d.DeviceLog.Header;
+  if (!h) throw new Error('No parece una exportación de Suunto');
+  const start = h.DateTime ? new Date(h.DateTime) : null;
+  const pause = h.PauseDuration || 0;
+  return {
+    date: start && !isNaN(start) ? localISO(start) : null,
+    startedAt: start && !isNaN(start) ? start.getTime() : null,
+    duration: h.Duration ? Math.round(h.Duration + pause) : null,
+    moving: h.Duration ? Math.round(h.Duration) : null,
+    km: h.Distance ? Math.round(h.Distance / 10) / 100 : null,
+    gain: h.Ascent != null ? Math.round(h.Ascent) : null,
+    loss: h.Descent != null ? Math.round(h.Descent) : null,
+    maxEle: h.Altitude && h.Altitude.Max != null ? Math.round(h.Altitude.Max) : null,
+    kcal: h.Energy ? Math.round(h.Energy / 4184) : null,
+    gpxName: '',
   };
 }

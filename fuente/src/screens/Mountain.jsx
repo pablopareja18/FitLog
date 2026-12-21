@@ -3,7 +3,8 @@ import { useStore, setState, getState } from '../store.js';
 import { Icon } from '../icons.jsx';
 import { TopBar, Section, Sheet, toast, confirmDialog } from '../ui.jsx';
 import { fmtNum, fmtDate, todayISO, fmtDuration, parseNum } from '../utils.js';
-import { ACT_TYPES, actLabel, parseGPX, newActivity, paceText } from '../activities.js';
+import { ACT_TYPES, actLabel, parseGPX, parseSuuntoJSON, newActivity, paceText } from '../activities.js';
+import { activityKcal, kcalText } from '../energy.js';
 import { queueUpload, queueRemoteDelete, remotePath } from '../coachProgram.js';
 
 // "1:45" o "105" (min) → segundos
@@ -17,8 +18,8 @@ const parseHM = v => {
 };
 const fmtHM = s => s ? `${Math.floor(s / 3600)}:${String(Math.round((s % 3600) / 60)).padStart(2, '0')}` : '';
 
-export function activitySummary(a) {
-  return [a.km ? `${fmtNum(a.km, 1)} km` : null, a.gain ? `${a.gain} m+` : null, a.duration ? fmtDuration(a.duration) : null].filter(Boolean).join(' · ');
+export function activitySummary(a, s) {
+  return [a.km ? `${fmtNum(a.km, 1)} km` : null, a.gain ? `${a.gain} m+` : null, a.duration ? fmtDuration(a.duration) : null, s ? kcalText(activityKcal(a, s)) : null].filter(Boolean).join(' · ');
 }
 
 // Hoja para registrar o editar una salida
@@ -40,10 +41,13 @@ export function ActivitySheet({ open, onClose, editing, defaults }) {
     e.target.value = '';
     if (!f) return;
     try {
-      const r = parseGPX(await f.text());
-      setA(x => ({ ...x, ...r, date: r.date || x.date, name: x.name || r.gpxName, source: 'gpx' }));
+      const text = await f.text();
+      const isJson = /\.json$/i.test(f.name) || text.trim().startsWith('{');
+      const r = isJson ? parseSuuntoJSON(text) : parseGPX(text);
+      const clean = Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null && v !== ''));
+      setA(x => ({ ...x, ...clean, date: r.date || x.date, name: x.name || r.gpxName, source: isJson ? 'suunto' : 'gpx' }));
       setDur(fmtHM(r.duration));
-      toast(`Importado: ${fmtNum(r.km, 1)} km y ${r.gain} m+`);
+      toast(`Importado: ${[r.km ? `${fmtNum(r.km, 1)} km` : null, r.gain != null ? `${r.gain} m+` : null, r.kcal ? `${r.kcal} kcal` : null].filter(Boolean).join(', ')}`);
     } catch (err) { toast(err.message || 'No se pudo leer el archivo', 'error', 4000); }
   };
 
@@ -53,7 +57,8 @@ export function ActivitySheet({ open, onClose, editing, defaults }) {
     const gain = a.gain === '' || a.gain === null ? null : Math.round(parseNum(a.gain));
     if (!a.date) return toast('Pon la fecha', 'error');
     if (!duration && !km) return toast('Pon al menos la duración o los km', 'error');
-    const act = { ...a, duration, km: km || null, gain: isNaN(gain) ? null : gain, notes: (a.notes || '').trim(), name: (a.name || '').trim() };
+    const kcal = a.kcal === '' || a.kcal === null ? null : Math.round(parseNum(a.kcal));
+    const act = { ...a, duration, km: km || null, gain: isNaN(gain) ? null : gain, kcal: kcal > 0 ? kcal : null, notes: (a.notes || '').trim(), name: (a.name || '').trim() };
     const old = editing && getState().activities.find(x => x.id === act.id);
     setState(x => ({ ...x, activities: [...x.activities.filter(y => y.id !== act.id), act].sort((p, q) => p.date.localeCompare(q.date)) }));
     if (old && old.date !== act.date) queueRemoteDelete(remotePath('a', old));
@@ -65,11 +70,11 @@ export function ActivitySheet({ open, onClose, editing, defaults }) {
   return (
     <Sheet open={open} onClose={() => onClose(null)} title={editing ? 'Editar salida' : 'Registrar salida'}>
       <div className="form">
-        <input ref={fileRef} type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden onChange={importGPX} />
+        <input ref={fileRef} type="file" accept=".gpx,.json,application/gpx+xml,application/json,application/xml,text/xml" hidden onChange={importGPX} />
         <button className="btn btn-secondary btn-block" onClick={() => fileRef.current.click()}>
-          <Icon name="upload" size={18} /> {a.source === 'gpx' ? 'Importado del GPX · cambiar archivo' : 'Importar GPX de Suunto'}
+          <Icon name="upload" size={18} /> {a.source !== 'manual' ? 'Importado del reloj · cambiar archivo' : 'Importar del reloj (JSON o GPX de Suunto)'}
         </button>
-        <div className="muted small">En la app de Suunto: abre la actividad → compartir → Exportar GPX → Guardar en Archivos. Luego elígelo aquí. El recorrido no se guarda, solo el resumen.</div>
+        <div className="muted small">El JSON de Suunto trae las kcal del reloj; el GPX solo recorrido, distancia y desnivel. Guárdalo en Archivos y elígelo aquí. El recorrido no se guarda, solo el resumen.</div>
 
         <div className="seg-row">
           {ACT_TYPES.map(t => (
@@ -81,6 +86,7 @@ export function ActivitySheet({ open, onClose, editing, defaults }) {
           <label className="field"><span>Duración (h:mm)</span><input className="input" inputMode="numeric" placeholder="1:45" value={dur} onChange={e => setDur(e.target.value)} /></label>
           <label className="field"><span>Distancia (km)</span><input className="input" inputMode="decimal" placeholder="11" value={a.km ?? ''} onChange={e => upd({ km: e.target.value })} /></label>
           <label className="field"><span>Desnivel + (m)</span><input className="input" inputMode="numeric" placeholder="300" value={a.gain ?? ''} onChange={e => upd({ gain: e.target.value })} /></label>
+          <label className="field"><span>Kcal (del reloj)</span><input className="input" inputMode="numeric" placeholder="Si lo dejas vacío, se estima" value={a.kcal ?? ''} onChange={e => upd({ kcal: e.target.value })} /></label>
         </div>
         <div className="field"><span>Sensación (RPE 1-10: 1 paseo, 10 al límite)</span>
           <div className="rpe-row">
@@ -99,6 +105,7 @@ export function ActivitySheet({ open, onClose, editing, defaults }) {
 
 // Fila de historial
 export function ActivityRow({ a, onClick }) {
+  const s = useStore();
   return (
     <button className="card hist-card act-card" onClick={onClick}>
       <div className="row-between">
@@ -111,7 +118,7 @@ export function ActivityRow({ a, onClick }) {
         </div>
         <Icon name="chevronR" size={16} className="muted" />
       </div>
-      <div className="act-stats mt8">{activitySummary(a) || 'Sin datos'}{a.rpe ? <span className="pill">RPE {a.rpe}</span> : null}</div>
+      <div className="act-stats mt8">{activitySummary(a, s) || 'Sin datos'}{a.rpe ? <span className="pill">RPE {a.rpe}</span> : null}</div>
     </button>
   );
 }
@@ -144,10 +151,11 @@ export function ActivityDetail({ id, onBack }) {
             {stat('desnivel −', a.loss ? `${a.loss} m` : null)}
             {stat('altitud máx.', a.maxEle ? `${a.maxEle} m` : null)}
             {stat('sensación', a.rpe ? `RPE ${a.rpe}` : null)}
+            {stat(a.kcal ? 'kcal (reloj)' : 'kcal (estimadas)', (activityKcal(a, s) || {}).kcal)}
           </div>
         </div>
         {a.notes ? <Section title="Notas"><div className="card">{a.notes}</div></Section> : null}
-        <div className="muted small mt12">{actLabel(a.type)} · {a.source === 'gpx' ? 'importada de GPX' : 'registrada a mano'}</div>
+        <div className="muted small mt12">{actLabel(a.type)} · {a.source === 'gpx' ? 'importada de GPX' : a.source === 'suunto' ? 'importada de Suunto' : 'registrada a mano'}</div>
         <button className="btn btn-ghost-danger btn-block mt24" onClick={del}>Eliminar salida</button>
       </div>
       <ActivitySheet open={edit} editing={a} onClose={() => setEdit(false)} />
@@ -178,7 +186,7 @@ export function MountainCard({ nav }) {
         {doneToday && <span className="pill accent">Hecho hoy</span>}
       </div>
       {today && today.nota ? <div className="muted small mt8">{today.nota}</div> : null}
-      {!today && last ? <div className="muted small mt8">Última: {fmtDate(last.date)} · {activitySummary(last)}</div> : null}
+      {!today && last ? <div className="muted small mt8">Última: {fmtDate(last.date)} · {activitySummary(last, s)}</div> : null}
       <button className={`btn ${today && !doneToday ? 'btn-primary' : 'btn-secondary'} btn-block mt12`} onClick={() => setOpen(true)}>
         <Icon name="plus" size={18} /> Registrar salida
       </button>

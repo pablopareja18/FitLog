@@ -515,3 +515,4 @@ button.pw:disabled { opacity: 1; }
 .set-in.rir::placeholder { color: var(--mtn); opacity: .8; }
 .icon-btn.sm { width: 40px; height: 40px; }
 .rpe { padding: 0; text-align: center; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.accent-text { color: var(--accent); }

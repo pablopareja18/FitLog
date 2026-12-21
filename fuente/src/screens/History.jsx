@@ -9,6 +9,8 @@ import { editWorkout, startWorkout, routineFromWorkout } from '../workout.js';
 import { guardStart } from './Train.jsx';
 import { matchesQuery } from '../exercises.js';
 import { ActivityRow } from './Mountain.jsx';
+import { workoutKcal, kcalText } from '../energy.js';
+import { queueUpload } from '../coachProgram.js';
 import { actLabel } from '../activities.js';
 import { queueRemoteDelete, remotePath } from '../coachProgram.js';
 
@@ -118,6 +120,7 @@ export function WorkoutCard({ w, s, unit, onClick }) {
       </div>
       <div className="wcard-stats">
         <span><Icon name="timer" size={14} /> {fmtDuration(w.duration)}</span>
+        {kcalText(workoutKcal(w, s)) && <span><Icon name="flame" size={14} /> {kcalText(workoutKcal(w, s))}</span>}
         <span><Icon name="dumbbell" size={14} /> {fmtNum(toUnit(workoutVolume(w), unit))} {unit}</span>
         <span><Icon name="layers" size={14} /> {workoutSets(w)} series</span>
       </div>
@@ -146,12 +149,20 @@ export function WorkoutDetail({ id, onBack, nav }) {
   const menu = async () => {
     const v = await actionSheet({ title: w.name, items: [
       { label: 'Copiar para el entrenador', icon: 'copy', value: 'coach' },
+      { label: 'Kcal del reloj', icon: 'flame', value: 'kcal' },
       { label: 'Editar entreno', icon: 'edit', value: 'edit' },
       { label: 'Repetir este entreno', icon: 'play', value: 'repeat' },
       { label: 'Guardar como rutina', icon: 'list', value: 'routine' },
       { label: 'Eliminar entreno', icon: 'trash', value: 'del', danger: true },
     ] });
     if (v === 'coach') { const r = await copyForCoach(w); toast(r === 'copied' ? 'Copiado. Pégalo en el chat del entrenador' : r ? 'Listo' : 'No se pudo copiar'); }
+    if (v === 'kcal') {
+      const t = await promptDialog({ title: 'Kcal del reloj', message: 'Si registraste el entreno con el Suunto, pon aquí sus kcal. Déjalo vacío para usar la estimación.', defaultValue: w.kcal ? String(w.kcal) : '', confirm: 'Guardar' });
+      if (t === null) return;
+      const n = Math.round(Number(String(t).replace(',', '.')));
+      setState(x => ({ ...x, workouts: x.workouts.map(y => y.id === w.id ? { ...y, kcal: n > 0 ? n : undefined } : y) }));
+      queueUpload(w.id);
+    }
     if (v === 'edit') guardStart(() => editWorkout(w));
     if (v === 'repeat') guardStart(() => startWorkout({ fromWorkout: w }));
     if (v === 'routine') {
@@ -176,6 +187,7 @@ export function WorkoutDetail({ id, onBack, nav }) {
           <div><div className="ws-v">{fmtNum(toUnit(workoutVolume(w), unit))}</div><div className="ws-k">{unit} volumen</div></div>
           <div><div className="ws-v">{workoutSets(w)}</div><div className="ws-k">series</div></div>
         </div>
+        {(() => { const k = workoutKcal(w, s); return k ? <div className="muted small mt8"><Icon name="flame" size={13} /> {k.est ? `≈ ${k.kcal} kcal estimadas (pesas: MET 5 × tu peso × duración, sin contar el basal)` : `${k.kcal} kcal medidas por el reloj`}</div> : null; })()}
         {w.notes && <div className="ex-note">{w.notes}</div>}
         <div className="stack mt16">
           {w.exercises.map(e => {

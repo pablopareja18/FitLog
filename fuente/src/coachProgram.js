@@ -3,6 +3,7 @@
 import { getState, setState, getExercise } from './store.js';
 import { todayISO, fmtNum } from './utils.js';
 import { activityPayload } from './activities.js';
+import { workoutKcal, activityKcal } from './energy.js';
 
 export const COACH_PLAN_ID = 'coach';
 const rid = id => `coach_${id}`;
@@ -151,6 +152,8 @@ function workoutPayload(w, s) {
     rutina: w.routineId || null,
     programa: w.programa || (s.coachProgram ? s.coachProgram.updated : null),
     duracionMin: w.duration ? Math.round(w.duration / 60) : null,
+    kcal: (workoutKcal(w, s) || {}).kcal || null,
+    kcalEstimadas: !w.kcal,
     notas: w.notes || '',
     ejercicios: w.exercises.map(e => {
       const re = r && r.exercises.find(x => x.exId === e.exId);
@@ -194,7 +197,7 @@ async function uploadOne(item) {
   if (item.startsWith('a_')) {
     const a = s.activities.find(x => x.id === item);
     if (!a) return true;
-    return putFile(remotePath('a', a), JSON.stringify(activityPayload(a), null, 2), `Montaña ${a.date} · ${a.type}${a.km ? ` ${a.km} km` : ''}`);
+    return putFile(remotePath('a', a), JSON.stringify({ ...activityPayload(a), kcal: (activityKcal(a, s) || {}).kcal || null, kcalEstimadas: !a.kcal }, null, 2), `Montaña ${a.date} · ${a.type}${a.km ? ` ${a.km} km` : ''}`);
   }
   const w = s.workouts.find(x => x.id === item);
   if (!w) return true; // borrado: nada que subir

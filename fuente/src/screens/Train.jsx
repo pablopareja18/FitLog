@@ -8,6 +8,7 @@ import { startWorkout, routineDiff, updateRoutineFromWorkout, routineFromWorkout
 import { ExercisePicker } from './ExercisePicker.jsx';
 import { PlanCard } from './Plan.jsx';
 import { MountainCard } from './Mountain.jsx';
+import { workoutKcal } from '../energy.js';
 import { copyForCoach, pendingUploads, uploadStatus, getToken } from '../coachProgram.js';
 import { isPlanDeloadWeek, planWeek } from '../plan.js';
 
@@ -382,6 +383,7 @@ export function WorkoutSummary({ result, onClose, onOpenWorkout }) {
             <div><div className="ws-v">{fmtNum(toUnit(vol, unit))}</div><div className="ws-k">{unit} volumen</div></div>
             <div><div className="ws-v">{workoutSets(w)}</div><div className="ws-k">series</div></div>
           </div>
+          {(() => { const k = workoutKcal(w, getState()); return k ? <div className="muted small mt8 center">≈ {k.kcal} kcal gastadas (estimación)</div> : null; })()}
         </div>
         {vol > 0 && (
           <div className="card sum-eq">

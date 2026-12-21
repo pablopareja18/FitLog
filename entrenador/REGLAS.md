@@ -20,6 +20,9 @@ Archivo de referencia para la revisión semanal automática. La app lee `program
 - Semana del 28 dic 2026 (vuelve de viaje el 29): miércoles 30 espalda (`viernes`, `dia: 2`), jueves 31 pecho (`martes`, `dia: 3`), viernes 1 descanso, sábado 2 pierna (`jueves`, `dia: 5`) **moderada**: RIR 3 en todo y 2 series en los ejercicios de cuádriceps, porque el domingo 3 hace ruta andando.
 - Desde el lunes 4 ene 2027: reparto normal de arriba.
 
+## Energía
+- Cada entreno y salida llega con `kcal` y `kcalEstimadas` (true si es estimación de la app; false si viene del reloj). Úsalo solo como contexto; no cambia la programación de fuerza.
+
 ## Montaña (prioridad del año)
 - No corre por asfalto ni prepara carreras. Hace montaña: los martes trail de unos 11 km y 300 m+, y el sábado o el domingo una ruta larga. Objetivo: un tresmil en julio de 2027.
 - La pierna del jueves no puede dejarle destrozado para la ruta del fin de semana: **nunca al fallo** (RIR 2 mínimo en básicos, RIR 2-3 en todo) y volumen moderado: máximo unas 12-14 series de pierna por sesión. Si una semana la pierna sale con mucha agujeta o él lo anota, bajar series antes que peso.

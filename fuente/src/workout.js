@@ -105,7 +105,7 @@ export function editWorkout(w) {
   const unit = getState().settings.unit;
   setActive({
     id: w.id, editing: true, routineId: w.routineId, name: w.name, date: w.date, origDate: w.date, startedAt: w.startedAt, duration: w.duration, unit, notes: w.notes || '',
-    deload: !!w.deload, ...(w.programa ? { programa: w.programa } : {}),
+    deload: !!w.deload, ...(w.programa ? { programa: w.programa } : {}), ...(w.kcal ? { kcal: w.kcal } : {}),
     exercises: w.exercises.map(e => ({
       uid: uid('e'), exId: e.exId, rest: getState().settings.defaultRest, notes: e.notes || '',
       ...(e.objetivo ? { coachSets: e.objetivo } : {}), ...(e.sustituye ? { replaces: e.sustituye } : {}),
@@ -159,6 +159,7 @@ export function activeToWorkout(a, mode = 'done') {
     notes: a.notes || '',
     deload: !!a.deload,
     ...(a.programa ? { programa: a.programa } : {}),
+    ...(a.kcal ? { kcal: a.kcal } : {}),
     exercises,
   };
 }
