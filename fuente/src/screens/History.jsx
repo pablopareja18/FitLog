@@ -8,25 +8,32 @@ import { fmtNum, fmtDate, fmtDuration, toUnit, MONTHS, DAYS_S, toISO, todayISO, 
 import { editWorkout, startWorkout, routineFromWorkout } from '../workout.js';
 import { guardStart } from './Train.jsx';
 import { matchesQuery } from '../exercises.js';
+import { ActivityRow } from './Mountain.jsx';
+import { actLabel } from '../activities.js';
+import { queueRemoteDelete, remotePath } from '../coachProgram.js';
 
 export function HistoryTab({ nav }) {
   const s = useStore();
   const [q, setQ] = useState('');
   const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const [day, setDay] = useState(null);
+  const [kind, setKind] = useState('all'); // all | gym | mtn
   const unit = s.settings.unit;
   const byDate = useMemo(() => {
     const m = {};
     s.workouts.forEach(w => { (m[w.date] = m[w.date] || []).push(w); });
+    s.activities.forEach(a => { (m[a.date] = m[a.date] || []).push(a); });
     return m;
-  }, [s.workouts]);
+  }, [s.workouts, s.activities]);
 
   const list = useMemo(() => {
-    let l = sortedWorkouts(s.workouts).reverse();
+    let l = kind === 'mtn' ? [] : sortedWorkouts(s.workouts).map(w => ({ ...w, _k: 'w' }));
+    if (kind !== 'gym') l = l.concat(s.activities.map(a => ({ ...a, _k: 'a' })));
+    l.sort((a, b) => b.date.localeCompare(a.date) || (b.startedAt || 0) - (a.startedAt || 0));
     if (day) l = l.filter(w => w.date === day);
-    if (q.trim()) l = l.filter(w => matchesQuery({ name: w.name, aliases: w.exercises.map(e => getExercise(e.exId, s).name) }, q));
+    if (q.trim()) l = l.filter(w => w._k === 'a' ? matchesQuery({ name: w.name || actLabel(w.type), aliases: [actLabel(w.type), w.notes || ''] }, q) : matchesQuery({ name: w.name, aliases: w.exercises.map(e => getExercise(e.exId, s).name) }, q));
     return l;
-  }, [s.workouts, q, day]);
+  }, [s.workouts, s.activities, q, day, kind]);
 
   const grouped = useMemo(() => {
     const g = [];
@@ -50,7 +57,7 @@ export function HistoryTab({ nav }) {
     <div className="page">
       <TopBar title="Historial" large />
       <div className="page-body">
-        {s.workouts.length === 0 ? (
+        {s.workouts.length === 0 && s.activities.length === 0 ? (
           <Empty icon="history" title="Aún no hay entrenos" text="Cuando termines tu primer entreno aparecerá aquí." />
         ) : (
           <>
@@ -63,7 +70,7 @@ export function HistoryTab({ nav }) {
               <div className="cal-grid">
                 {DAYS_S.map(d => <div key={d} className="cal-dow">{d}</div>)}
                 {cells.map((d, i) => d ? (
-                  <button key={d} className={`cal-day ${byDate[d] ? 'has' : ''} ${d === todayISO() ? 'today' : ''} ${day === d ? 'sel' : ''}`}
+                  <button key={d} className={`cal-day ${byDate[d] ? (byDate[d].every(x => !x.exercises) ? 'has mtn' : 'has') : ''} ${d === todayISO() ? 'today' : ''} ${day === d ? 'sel' : ''}`}
                     disabled={!byDate[d]} onClick={() => setDay(day === d ? null : d)}>{parseISO(d).getDate()}</button>
                 ) : <span key={`e${i}`} />)}
               </div>
@@ -74,15 +81,20 @@ export function HistoryTab({ nav }) {
               <input value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar por rutina o ejercicio" aria-label="Buscar en el historial" />
               {q && <button className="icon-btn sm" onClick={() => setQ('')} aria-label="Borrar"><Icon name="x" size={16} /></button>}
             </div>
+            <div className="chips-row mt12">
+              {[['all', 'Todo'], ['gym', 'Fuerza'], ['mtn', 'Montaña']].map(([v, l]) => <button key={v} className={`chip ${kind === v ? 'on' : ''}`} onClick={() => setKind(v)}>{l}</button>)}
+            </div>
             {day && <button className="chip on mt12" onClick={() => setDay(null)}>{fmtDate(day, { weekday: true })} <Icon name="x" size={14} /></button>}
 
-            {grouped.length === 0 && <div className="empty-inline">No hay entrenos que coincidan.</div>}
+            {grouped.length === 0 && <div className="empty-inline">No hay sesiones que coincidan.</div>}
             {grouped.map(g => {
               const [y, m] = g.k.split('-').map(Number);
               return (
                 <div key={g.k}>
-                  <div className="list-label">{cap(MONTHS[m - 1])} {y} · {g.items.length} {g.items.length === 1 ? 'entreno' : 'entrenos'}</div>
-                  <div className="stack">{g.items.map(w => <WorkoutCard key={w.id} w={w} s={s} unit={unit} onClick={() => nav.push('workout', { id: w.id })} />)}</div>
+                  <div className="list-label">{cap(MONTHS[m - 1])} {y} · {g.items.length} {g.items.length === 1 ? 'sesión' : 'sesiones'}</div>
+                  <div className="stack">{g.items.map(w => w._k === 'a'
+                    ? <ActivityRow key={w.id} a={w} onClick={() => nav.push('activity', { id: w.id })} />
+                    : <WorkoutCard key={w.id} w={w} s={s} unit={unit} onClick={() => nav.push('workout', { id: w.id })} />)}</div>
                 </div>
               );
             })}
@@ -148,6 +160,7 @@ export function WorkoutDetail({ id, onBack, nav }) {
     }
     if (v === 'del' && await confirmDialog({ title: '¿Eliminar este entreno?', message: 'No se puede deshacer.', confirm: 'Eliminar', danger: true })) {
       setState(x => ({ ...x, workouts: x.workouts.filter(y => y.id !== w.id) }));
+      queueRemoteDelete(remotePath('w', w));
       toast('Entreno eliminado');
       onBack();
     }

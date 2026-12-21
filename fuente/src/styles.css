@@ -7,7 +7,7 @@
   --border-2: #36363c;
   --text: #f3f3f4;
   --text-2: #a3a3ab;
-  --text-3: #6e6e77;
+  --text-3: #8b8b94;
   --accent: #c8f135;
   --accent-ink: #0d0f05;
   --accent-dim: rgba(200, 241, 53, 0.13);
@@ -15,6 +15,8 @@
   --amber: #f5b942;
   --amber-dim: rgba(245, 185, 66, 0.13);
   --blue: #7aa7ff;
+  --mtn: #6cc3ff;
+  --mtn-dim: rgba(108, 195, 255, 0.14);
   --red: #ff5f5f;
   --red-dim: rgba(255, 95, 95, 0.12);
   --radius: 16px;
@@ -480,3 +482,36 @@ input, select, textarea { font: inherit; color: inherit; }
 .ex-edit-scheme { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--accent-mute); background: var(--accent-dim); color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ex-edit-btn { flex-shrink: 0; width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-2, #151517); color: var(--text-2); display: grid; place-items: center; }
 .ex-edit-btn.danger { color: #ff6b6b; }
+
+/* ---- Montaña, Cuerpo y ajustes de la revisión ---- */
+.chips-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg-row { display: flex; gap: 8px; }
+.mb12 { margin-bottom: 12px; }
+.link { color: var(--accent); font-weight: 650; }
+.plan-note { cursor: pointer; }
+.act-badge { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--mtn-dim); color: var(--mtn); flex-shrink: 0; }
+.mountain-card { margin-top: 12px; }
+.mountain-card .plan-k { color: var(--mtn); }
+.act-card { width: 100%; text-align: left; }
+.act-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.rpe-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 6px; }
+.rpe { height: 44px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 700; color: var(--text-2); }
+.rpe.on { background: var(--mtn); color: #04131c; border-color: var(--mtn); }
+.wd.mtn .wd-dot { background: var(--mtn-dim); color: var(--mtn); }
+.pw-d.mtn { background: var(--mtn-dim); color: var(--mtn); }
+button.pw { background: none; border: 0; padding: 0; }
+button.pw:disabled { opacity: 1; }
+.cal-day.has.mtn { background: var(--mtn); color: #04131c; }
+.photo-ph { background: var(--surface-2); width: 100%; aspect-ratio: 3/4; }
+.photo-empty { text-align: center; display: flex; flex-direction: column; align-items: center; color: var(--text-2); padding: 22px 16px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.soon-card { border-style: dashed; }
+.warn-text { color: var(--amber); }
+.prefilled { color: var(--text-3) !important; font-style: italic; }
+/* Objetivos táctiles más grandes para usar con una mano entre series */
+.set-label, .set-prev { height: 42px; }
+.set-in, .set-check { height: 44px; }
+.sets.with-rir .set-row { grid-template-columns: 34px minmax(54px, 1fr) 60px 48px 46px 46px; }
+.set-in.rir::placeholder { color: var(--mtn); opacity: .8; }
+.icon-btn.sm { width: 40px; height: 40px; }
+.rpe { padding: 0; text-align: center; display: flex; align-items: center; justify-content: center; font-size: 15px; }

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T12:40",
+  "actualizado": "2026-12-21T14:00",
   "semana": "Semana del 21 dic",
   "inicio": "2026-12-21",
   "nota": "Semana 1 de carga tras la descarga, con los días cambiados por Pablo: lunes espalda (hecho), martes pierna, miércoles pecho y sábado torso opcional (2 series por ejercicio). Pesos de antes de la descarga; la pierna vuelve con los últimos pesos hechos (26 nov) a RIR 3. Si el sábado no vas, no pasa nada: no se acumula. Apunta el RIR en todas las series. Pierna sin llegar al fallo: este año la prioridad es la montaña.",
@@ -634,6 +634,20 @@
           ]
         }
       ]
+    }
+  ],
+  "actividades": [
+    {
+      "dia": 1,
+      "tipo": "trail",
+      "nombre": "Trail ~11 km, 300 m+",
+      "nota": "Hoy también hay pierna: haz la pierna antes o el trail suave."
+    },
+    {
+      "dia": 6,
+      "tipo": "ruta",
+      "nombre": "Ruta larga",
+      "nota": "Si el sábado haces el torso opcional, la ruta mejor el domingo."
     }
   ]
 }

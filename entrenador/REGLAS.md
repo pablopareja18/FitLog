@@ -1,6 +1,6 @@
 # Reglas del entrenador (FitLog)
 
-Archivo de referencia para la revisión semanal automática. La app lee `programa.json` (raíz del repo) y sube cada entreno a `entrenos/AAAA-MM-DD_<id>.json`.
+Archivo de referencia para la revisión semanal automática. La app lee `programa.json` (raíz del repo) y sube cada entreno de fuerza a `entrenos/AAAA-MM-DD_<id>.json` y cada salida de montaña a `actividades/AAAA-MM-DD_<id>.json` (tipo trail o ruta, km, desnivel +/−, duración, RPE 1-10 y notas; sin GPS).
 
 ## Semana tipo (desde el 4 ene 2027)
 3 días, todas las semanas igual. Se acaban los microciclos A/B de 4 días y el segundo día de pecho: no volver a programar 4 días ni sesiones `martes-2` / `viernes-2`.
@@ -25,6 +25,8 @@ Archivo de referencia para la revisión semanal automática. La app lee `program
 - La pierna del jueves no puede dejarle destrozado para la ruta del fin de semana: **nunca al fallo** (RIR 2 mínimo en básicos, RIR 2-3 en todo) y volumen moderado: máximo unas 12-14 series de pierna por sesión. Si una semana la pierna sale con mucha agujeta o él lo anota, bajar series antes que peso.
 - Gemelo y sóleo para las bajadas: un ejercicio por sesión de pierna, 3 series de 10-12 con bajada lenta de 3-4 s. Alternar cada semana elevación de talones de pie (`talones-pie`, gemelo) y sentado (`talones-sentado`, sóleo). Si el peso es 0 en el programa, él elige uno a RIR 2-3: tomar como referencia el que registre.
 - La doble progresión en pierna se aplica igual, pero sin bajar el RIR: se sube peso cuando completa las reps con el RIR pedido.
+- Lee `actividades/` de la semana: si una salida fue muy dura (RPE 8+, mucho desnivel) o hay notas de piernas cargadas, no subas peso en pierna esa semana. Si la pierna cae en las 24 h previas a una ruta larga, déjala más ligera.
+- En `programa.json` pon siempre la montaña de la semana en `actividades` para que la app la muestre en el calendario: martes trail y la ruta larga el día del fin de semana que no tenga gimnasio.
 
 ## Descansos
 - Espalda: remo tumbado (`c_mxwx2mun2czlet`, personalizado) en lugar del remo en máquina desde el 21 dic. Remo en T (`remo-t`) en lugar del remo abierto. Si el remo en T está ocupado, lo sustituye por remo con pecho apoyado (`remo-pecho-apoyado`): trátalos como el mismo hueco al progresar.
@@ -48,7 +50,8 @@ Archivo de referencia para la revisión semanal automática. La app lee `program
   "actualizado": "AAAA-MM-DDTHH:MM",
   "semana": "Semana del 30 nov",
   "inicio": "AAAA-MM-DD (lunes de la semana)",
-  "nota": "Mensaje corto para la semana",
+  "nota": "Mensaje corto para la semana (máximo 2 frases, sin historial de días pasados)",
+  "actividades": [ { "dia": 1, "tipo": "trail", "nombre": "Trail ~11 km, 300 m+", "nota": "opcional" } ],
   "sesiones": [
     { "id": "martes", "dia": 0, "nombre": "Pecho, hombro y tríceps",
       "ejercicios": [

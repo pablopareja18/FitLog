@@ -2,11 +2,12 @@
 // y se convierte en el plan activo con sus rutinas. Las series traen peso, reps y RIR objetivo.
 import { getState, setState, getExercise } from './store.js';
 import { todayISO, fmtNum } from './utils.js';
+import { activityPayload } from './activities.js';
 
 export const COACH_PLAN_ID = 'coach';
 const rid = id => `coach_${id}`;
 
-const repRange = r => Array.isArray(r) ? [Number(r[0]), Number(r[r.length - 1])] : [Number(r), Number(r)];
+const repRange = r => { if (Array.isArray(r)) return [Number(r[0]), Number(r[r.length - 1])]; const m = String(r).match(/(\d+)\D+(\d+)/); return m ? [Number(m[1]), Number(m[2])] : [Number(r), Number(r)]; };
 
 export function applyProgram(p) {
   setState(st => {
@@ -15,7 +16,7 @@ export function applyProgram(p) {
       name: ses.nombre,
       notes: 'Programa del entrenador',
       planId: COACH_PLAN_ID,
-      exercises: ses.ejercicios.map(e => {
+      exercises: (ses.ejercicios || []).filter(e => e && e.id && Array.isArray(e.series) && e.series.length).map(e => {
         const series = e.series.map(x => { const [min, max] = repRange(x.reps); return { kg: Number(x.kg) || 0, min, max, rir: x.rir ?? null }; });
         return {
           exId: e.id,
@@ -42,6 +43,7 @@ export function applyProgram(p) {
       createdAt: todayISO(),
       note: p.nota || '',
       updated: p.actualizado,
+      actividades: Array.isArray(p.actividades) ? p.actividades : [],
     };
     // Las rutinas del entrenador se sustituyen; las demás rutinas del usuario se conservan.
     // Las rutinas de un plan antiguo pasan a ser rutinas normales.
@@ -127,9 +129,15 @@ export const pendingUploads = () => getQueue().length;
 
 const b64 = str => btoa(unescape(encodeURIComponent(str)));
 const api = (path, opts = {}) => fetch(`https://api.github.com/repos/${REPO}${path ? `/${path}` : ""}`, {
+  cache: 'no-store',
+  signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
   ...opts,
   headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json', ...(opts.headers || {}) },
 });
+
+// Estado de la conexión con el entrenador: 'ok' | 'auth' (clave caducada o sin permiso) | 'net'
+let lastStatus = 'ok';
+export const uploadStatus = () => lastStatus;
 
 export async function checkToken() {
   try { const r = await api(''); if (!r.ok) return false; const j = await r.json(); return !!(j.permissions && j.permissions.push); } catch (e) { return false; }
@@ -141,7 +149,7 @@ function workoutPayload(w, s) {
     fecha: w.date,
     sesion: w.name,
     rutina: w.routineId || null,
-    programa: s.coachProgram ? s.coachProgram.updated : null,
+    programa: w.programa || (s.coachProgram ? s.coachProgram.updated : null),
     duracionMin: w.duration ? Math.round(w.duration / 60) : null,
     notas: w.notes || '',
     ejercicios: w.exercises.map(e => {
@@ -150,7 +158,7 @@ function workoutPayload(w, s) {
         id: e.exId,
         nombre: getExercise(e.exId, s).name,
         notas: e.notes || '',
-        objetivo: re && re.coachSets ? re.coachSets : null,
+        objetivo: e.objetivo || (re && re.coachSets ? re.coachSets : null),
         series: e.sets.map(x => ({ tipo: x.type || 'N', kg: x.kg, reps: x.reps, rir: x.rir ?? null })),
       };
     }),
@@ -158,40 +166,66 @@ function workoutPayload(w, s) {
   };
 }
 
-async function uploadOne(id) {
-  const s = getState();
-  const w = s.workouts.find(x => x.id === id);
-  if (!w) return true; // borrado: nada que subir
-  const path = `entrenos/${w.date}_${w.id}.json`;
+// Elementos de la cola: id de entreno ('w_…'), de salida de montaña ('a_…') o borrado ('del:<ruta>')
+async function putFile(path, content, message) {
   let sha;
   const g = await api(`contents/${path}`);
   if (g.ok) sha = (await g.json()).sha;
+  else if (g.status === 401 || g.status === 403) { lastStatus = 'auth'; return false; }
   else if (g.status !== 404) return false;
-  const res = await api(`contents/${path}`, {
-    method: 'PUT',
-    body: JSON.stringify({ message: `Entreno ${w.date} · ${w.name}`, content: b64(JSON.stringify(workoutPayload(w, s), null, 2)), ...(sha ? { sha } : {}) }),
-  });
+  const res = await api(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: b64(content), ...(sha ? { sha } : {}) }) });
+  if (res.status === 401 || res.status === 403) lastStatus = 'auth';
   return res.ok;
 }
+async function deleteFile(path) {
+  const g = await api(`contents/${path}`);
+  if (g.status === 404) return true;
+  if (!g.ok) { if (g.status === 401 || g.status === 403) lastStatus = 'auth'; return false; }
+  const { sha } = await g.json();
+  const res = await api(`contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message: `Borrado ${path}`, sha }) });
+  return res.ok || res.status === 404;
+}
 
-let flushing = false;
-export async function flushUploads() {
-  if (flushing || !getToken()) return 0;
-  flushing = true;
-  let sent = 0;
-  try {
+export const remotePath = (kind, x) => kind === 'a' ? `actividades/${x.date}_${x.id}.json` : `entrenos/${x.date}_${x.id}.json`;
+
+async function uploadOne(item) {
+  const s = getState();
+  if (item.startsWith('del:')) return deleteFile(item.slice(4));
+  if (item.startsWith('a_')) {
+    const a = s.activities.find(x => x.id === item);
+    if (!a) return true;
+    return putFile(remotePath('a', a), JSON.stringify(activityPayload(a), null, 2), `Montaña ${a.date} · ${a.type}${a.km ? ` ${a.km} km` : ''}`);
+  }
+  const w = s.workouts.find(x => x.id === item);
+  if (!w) return true; // borrado: nada que subir
+  return putFile(remotePath('w', w), JSON.stringify(workoutPayload(w, s), null, 2), `Entreno ${w.date} · ${w.name}`);
+}
+
+let flushing = null;
+export function flushUploads() {
+  if (!getToken()) return Promise.resolve(0);
+  if (flushing) return flushing.then(() => flushUploads()); // si llega algo nuevo durante un envío, se envía después
+  flushing = (async () => {
+    let sent = 0;
     for (const id of getQueue()) {
       let ok = false;
-      try { ok = await uploadOne(id); } catch (e) { ok = false; }
-      if (!ok) break; // sin red o sin permiso: se reintenta más tarde
+      try { ok = await uploadOne(id); } catch (e) { ok = false; lastStatus = 'net'; }
+      if (!ok) { if (lastStatus === 'ok') lastStatus = 'net'; break; }
+      lastStatus = 'ok';
       setQueue(getQueue().filter(x => x !== id));
       sent++;
     }
-  } finally { flushing = false; }
-  return sent;
+    return sent;
+  })().finally(() => { flushing = null; });
+  return flushing;
 }
+
+if (typeof window !== 'undefined') window.addEventListener('online', () => flushUploads());
 
 export function queueUpload(id) {
   setQueue([...getQueue().filter(x => x !== id), id]);
   return flushUploads();
 }
+
+// Si se borra o cambia de fecha algo ya subido, se borra también su archivo en el repositorio
+export function queueRemoteDelete(path) { setQueue([...getQueue().filter(x => x !== `del:${path}`), `del:${path}`]); return flushUploads(); }

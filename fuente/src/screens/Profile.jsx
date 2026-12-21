@@ -1,4 +1,4 @@
-import { getToken, setToken, checkToken, flushUploads, pendingUploads } from '../coachProgram.js';
+import { getToken, setToken, checkToken, flushUploads, pendingUploads, uploadStatus } from '../coachProgram.js';
 import React, { useRef, useState } from 'react';
 import { useStore, setState, replaceState, getState, freshState } from '../store.js';
 import { workoutVolume } from '../stats.js';
@@ -7,6 +7,7 @@ import { TopBar, Section, Sheet, Segmented, toast, confirmDialog, promptDialog, 
 import { TrendChart } from '../charts.jsx';
 import { fmtNum, fmtCompact, fmtDate, toUnit, fromUnit, parseNum, todayISO, uid, downloadFile, compressImage, fmtClock } from '../utils.js';
 import { migrateV2 } from '../store.js';
+import { photosWithData, migratePhotos } from '../photoStore.js';
 
 export const APP_VERSION = '3.0';
 
@@ -22,14 +23,8 @@ function Toggle({ on, onChange, label, sub }) {
 export function ProfileTab() {
   const s = useStore();
   const unit = s.settings.unit;
-  const [wOpen, setWOpen] = useState(false);
-  const [photo, setPhoto] = useState(null);
-  const fileRef = useRef(null);
   const importRef = useRef(null);
   const totalVol = s.workouts.reduce((a, w) => a + workoutVolume(w), 0);
-  const body = [...s.bodyLog].sort((a, b) => a.date.localeCompare(b.date));
-  const lastW = body[body.length - 1];
-  const photos = [...s.photos].sort((a, b) => b.date.localeCompare(a.date));
   const set = patch => setState(x => ({ ...x, settings: { ...x.settings, ...patch } }));
 
   const editName = async () => {
@@ -37,19 +32,8 @@ export function ProfileTab() {
     if (n !== null) set({ name: n.trim() });
   };
 
-  const addPhoto = async e => {
-    const f = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (!f) return;
-    try {
-      const url = await compressImage(f);
-      setState(x => ({ ...x, photos: [...x.photos, { id: uid('p_'), date: todayISO(), url }] }));
-      toast('Foto guardada');
-    } catch (err) { toast('No se pudo cargar la foto', 'error'); }
-  };
-
-  const exportData = () => {
-    const data = { app: 'FitLog', exportedAt: new Date().toISOString(), ...getState() };
+  const exportData = async () => {
+    const data = { app: 'FitLog', exportedAt: new Date().toISOString(), ...getState(), photos: await photosWithData() };
     downloadFile(`fitlog-copia-${todayISO()}.json`, JSON.stringify(data));
     toast('Copia descargada');
   };
@@ -67,7 +51,10 @@ export function ProfileTab() {
       const ok = await confirmDialog({ title: 'Importar copia', message: `Se reemplazarán tus datos actuales por la copia (${(next.workouts || []).length} entrenos, ${(next.routines || []).length} rutinas).`, confirm: 'Importar', danger: true });
       if (!ok) return;
       delete next.app; delete next.exportedAt;
+      // Copia de seguridad de lo actual antes de reemplazar
+      try { localStorage.setItem('fitlog_v3_antes_de_importar', localStorage.getItem('fitlog_v3') || ''); } catch (e) {}
       replaceState({ ...next, onboardingDone: true });
+      await migratePhotos().catch(() => {});
       toast('Copia importada');
     } catch (err) { toast('El archivo no es una copia válida de FitLog', 'error', 3500); }
   };
@@ -109,43 +96,6 @@ export function ProfileTab() {
           <div><div className="ws-v">{s.routines.length}</div><div className="ws-k">rutinas</div></div>
         </div>
 
-        <Section title="Peso corporal" action={<button className="text-btn" onClick={() => setWOpen(true)}><Icon name="plus" size={16} /> Registrar</button>}>
-          <div className="card">
-            {lastW ? (
-              <>
-                <div className="row-between">
-                  <div><div className="big-number">{fmtNum(toUnit(lastW.weight, unit), 1)}<span className="unit"> {unit}</span></div><div className="muted small">{fmtDate(lastW.date)}</div></div>
-                  {body.length >= 2 && (() => { const d = lastW.weight - body[0].weight; return <span className="pill">{d >= 0 ? '+' : ''}{fmtNum(toUnit(d, unit), 1)} {unit} desde {fmtDate(body[0].date)}</span>; })()}
-                </div>
-                {body.length >= 2 && <div className="mt12"><TrendChart data={body.slice(-30).map(b => ({ date: b.date, value: Math.round(toUnit(b.weight, unit) * 10) / 10 }))} xMode="date" fit height={140} format={v => `${fmtNum(v, 1)} ${unit}`} axisFormat={v => fmtNum(v, 0)} /></div>}
-                <div className="mt8">
-                  {[...body].reverse().slice(0, 4).map(b => (
-                    <div key={b.date} className="row-between row-line">
-                      <span className="tnum">{fmtNum(toUnit(b.weight, unit), 1)} {unit}</span>
-                      <span className="row-gap"><span className="muted small">{fmtDate(b.date)}</span>
-                        <button className="icon-btn sm" aria-label="Eliminar" onClick={async () => { if (await confirmDialog({ title: '¿Eliminar registro?', confirm: 'Eliminar', danger: true })) setState(x => ({ ...x, bodyLog: x.bodyLog.filter(y => y.date !== b.date) })); }}><Icon name="trash" size={15} /></button></span>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : <div className="muted small">Registra tu peso para ver su evolución.</div>}
-          </div>
-        </Section>
-
-        <Section title="Fotos de progreso" action={<button className="text-btn" onClick={() => fileRef.current.click()}><Icon name="camera" size={16} /> Añadir</button>}>
-          <input ref={fileRef} type="file" accept="image/*" hidden onChange={addPhoto} />
-          {photos.length === 0 ? <div className="card muted small">Tus fotos se guardan solo en este dispositivo.</div> : (
-            <div className="photo-grid">
-              {photos.map(p => (
-                <button key={p.id} className="photo" onClick={() => setPhoto(p)}>
-                  <img src={p.url} alt={`Foto del ${fmtDate(p.date)}`} loading="lazy" />
-                  <span>{fmtDate(p.date)}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </Section>
-
         <Section title="Ajustes">
           <div className="card nopad settings">
             <div className="setting">
@@ -184,40 +134,7 @@ export function ProfileTab() {
         <div style={{ height: 24 }} />
       </div>
 
-      <WeightSheet open={wOpen} onClose={() => setWOpen(false)} unit={unit} last={lastW} />
-      <Sheet open={!!photo} onClose={() => setPhoto(null)} title={photo ? fmtDate(photo.date, { weekday: true, year: true }) : ''}>
-        {photo && <>
-          <img className="photo-full" src={photo.url} alt="" />
-          <button className="btn btn-ghost-danger btn-block mt12" onClick={async () => {
-            if (await confirmDialog({ title: '¿Eliminar foto?', confirm: 'Eliminar', danger: true })) { setState(x => ({ ...x, photos: x.photos.filter(p => p.id !== photo.id) })); setPhoto(null); }
-          }}>Eliminar foto</button>
-        </>}
-      </Sheet>
     </div>
-  );
-}
-
-function WeightSheet({ open, onClose, unit, last }) {
-  const [v, setV] = useState('');
-  const [date, setDate] = useState(todayISO());
-  React.useEffect(() => { if (open) { setV(last ? String(fmtNum(toUnit(last.weight, unit), 1)).replace(/\./g, '') : ''); setDate(todayISO()); } }, [open]);
-  const save = () => {
-    const n = parseNum(v);
-    if (!(n > 20 && n < 700)) return toast('Introduce un peso válido', 'error');
-    setState(x => ({ ...x, bodyLog: [...x.bodyLog.filter(b => b.date !== date), { date, weight: Math.round(fromUnit(n, unit) * 10) / 10 }] }));
-    toast('Peso registrado');
-    onClose();
-  };
-  return (
-    <Sheet open={open} onClose={onClose} title="Registrar peso">
-      <div className="form">
-        <div className="grid2">
-          <label className="field"><span>Peso ({unit})</span><input className="input" inputMode="decimal" value={v} onChange={e => setV(e.target.value)} autoFocus /></label>
-          <label className="field"><span>Fecha</span><input className="input" type="date" value={date} max={todayISO()} onChange={e => setDate(e.target.value)} /></label>
-        </div>
-        <button className="btn btn-primary btn-block" onClick={save}>Guardar</button>
-      </div>
-    </Sheet>
   );
 }
 
@@ -267,7 +184,7 @@ function CoachSection() {
   const token = getToken();
   const pend = pendingUploads();
   const onTap = async () => {
-    if (!token) {
+    if (!token || uploadStatus() === 'auth') {
       const t = await promptDialog({ title: 'Clave de GitHub', message: 'Pega la clave (token) que creaste solo para FitLog. Se guarda únicamente en este móvil.', confirm: 'Conectar', placeholder: 'github_pat_…' });
       if (!t || !t.trim()) return;
       setToken(t);
@@ -293,7 +210,7 @@ function CoachSection() {
           <Icon name="zap" size={20} />
           <div className="grow text-left">
             <div className="row-title">Envío automático de entrenos</div>
-            <div className="row-sub">{token ? (pend ? `Conectado · ${pend} pendiente${pend === 1 ? '' : 's'} de enviar` : 'Conectado · se envían al terminar') : 'Sin conectar · toca para pegar tu clave'}</div>
+            <div className="row-sub">{token ? (uploadStatus() === 'auth' ? 'La clave ha caducado o no tiene permiso: toca para cambiarla' : pend ? `Conectado · ${pend} pendiente${pend === 1 ? '' : 's'} de enviar` : 'Conectado · se envían al terminar') : 'Sin conectar · toca para pegar tu clave'}</div>
           </div>
           <Icon name="chevronR" size={16} className="muted" />
         </button>

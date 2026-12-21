@@ -14,7 +14,9 @@ export function freshState() {
     routines: [],
     workouts: [],
     bodyLog: [],
-    photos: [],
+    photos: [],          // { id, date } — la imagen está en IndexedDB (photoStore.js)
+    activities: [],      // salidas de montaña (activities.js)
+    nutrition: null,     // reservado para el módulo de nutrición
     manualRMs: [],
     deloads: [],
     deloadSnoozeUntil: null,
@@ -93,15 +95,28 @@ export function migrateV2(old) {
   return s;
 }
 
+// Limpia datos que podrían romper la app (importaciones defectuosas, versiones antiguas)
 function normalize(s) {
   const f = freshState();
-  return { ...f, ...s, settings: { ...f.settings, ...(s.settings || {}) } };
+  const n = { ...f, ...s, settings: { ...f.settings, ...(s.settings || {}) } };
+  for (const k of ['customExercises', 'routines', 'workouts', 'bodyLog', 'photos', 'activities', 'manualRMs', 'deloads']) if (!Array.isArray(n[k])) n[k] = [];
+  n.workouts = n.workouts.filter(w => w && w.date && Array.isArray(w.exercises)).map(w => ({ ...w, exercises: w.exercises.filter(e => e && Array.isArray(e.sets)) }));
+  n.routines = n.routines.filter(r => r && Array.isArray(r.exercises));
+  n.activities = n.activities.filter(a => a && a.id && a.date);
+  return n;
 }
 
 function loadState() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return normalize(JSON.parse(raw));
+    if (raw) {
+      try { return normalize(JSON.parse(raw)); }
+      catch (err) {
+        // Datos ilegibles: se guarda el texto tal cual para poder recuperarlo y no se sobrescribe a ciegas
+        try { localStorage.setItem(`${KEY}_corrupto_${Date.now()}`, raw); } catch (e) {}
+        console.error('Datos ilegibles, copia guardada', err);
+      }
+    }
     const old = localStorage.getItem(OLD_KEY);
     if (old) {
       const m = migrateV2(JSON.parse(old));
@@ -127,11 +142,14 @@ function persist(key, value) {
     if (value === null) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(value));
     saveError = null;
+    return true;
   } catch (e) {
     saveError = e;
     onSaveError.fn && onSaveError.fn(e);
+    return false;
   }
 }
+export const lastSaveFailed = () => !!saveError;
 
 function emit() { listeners.forEach(l => l()); }
 export function subscribe(l) { listeners.add(l); return () => listeners.delete(l); }

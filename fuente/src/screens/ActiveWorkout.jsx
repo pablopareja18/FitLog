@@ -63,6 +63,7 @@ export function ActiveWorkout({ onFinished }) {
     }
     const res = saveActive(mode);
     if (!res) { toast('No hay series que guardar', 'error'); return; }
+    if (res.failed) { toast('No se pudo guardar: el móvil no tiene espacio para la app. El entreno sigue abierto; exporta una copia y libera espacio.', 'error', 7000); return; }
     onFinished(res);
   };
 
@@ -78,7 +79,10 @@ export function ActiveWorkout({ onFinished }) {
   };
   const replaceExercise = (euid, id) => {
     const ne = makeExercise(id);
-    updEx(euid, e => ({ ...ne, uid: e.uid, rest: e.rest }));
+    // Se conserva lo que pedía el entrenador y la nota; las series se rellenan con el historial del nuevo ejercicio
+    updEx(euid, e => ({ ...ne, uid: e.uid, rest: e.rest, notes: e.notes || ne.notes,
+      target: e.target || ne.target, coachSets: e.coachSets, replaces: e.replaces || (e.exId !== id ? e.exId : undefined),
+      coach: e.coach ? `Sustituye a ${getExercise(e.replaces || e.exId, s).name}. ${e.coach}` : ne.coach }));
     setPicker(null);
   };
 
@@ -133,8 +137,8 @@ export function ActiveWorkout({ onFinished }) {
 
       {!a.editing && <RestBar a={a} now={now} />}
 
-      {picker && <ExercisePicker single={picker.mode === 'replace'} onClose={() => setPicker(null)}
-        onDone={ids => picker.mode === 'replace' ? replaceExercise(picker.euid, ids[0]) : addExercises(ids)} />}
+      {picker && <div className="overlay-stack"><ExercisePicker single={picker.mode === 'replace'} onClose={() => setPicker(null)}
+        onDone={ids => picker.mode === 'replace' ? replaceExercise(picker.euid, ids[0]) : addExercises(ids)} /></div>}
       {detail && <div className="overlay-stack"><ExerciseDetail id={detail} onBack={() => setDetail(null)} /></div>}
     </div>
   );
@@ -200,11 +204,11 @@ function ExerciseBlock({ e, index, total, a, s, onDetail, onReplace }) {
     if (x.done) { updSet(e.uid, x.uid, { done: false, pr: null }); return; }
     let kg = x.kg, reps = x.reps;
     const p = prev[i];
-    if (!setHasData(x) && p) { kg = kgText(p.kg, unit); reps = String(p.reps); }
+    if (!(parseNum(x.kg) > 0 || parseNum(x.reps) > 0) && p) { kg = kgText(p.kg, unit); reps = String(p.reps); }
     if (!(parseNum(kg) > 0) && !(parseNum(reps) > 0)) { toast('Introduce peso o repeticiones', 'error'); return; }
     let pr = null;
     if (x.type !== 'W' && !a.editing) pr = detectPR(e, x, fromUnit(parseNum(kg) || 0, unit), Math.round(parseNum(reps) || 0), a, s, unit);
-    updSet(e.uid, x.uid, { kg, reps, done: true, pr });
+    updSet(e.uid, x.uid, { kg, reps, done: true, pr, pre: false });
     vibrate(15);
     if (!a.editing && e.rest > 0) upd(w => ({ ...w, restEndsAt: Date.now() + e.rest * 1000, restTotal: e.rest, restFor: e.uid }));
   };
@@ -245,14 +249,14 @@ function ExerciseBlock({ e, index, total, a, s, onDetail, onReplace }) {
           return (
             <div key={x.uid} className={`set-row ${x.done ? 'done' : ''}`}>
               <button className={`set-label t-${x.type || 'N'}`} onClick={() => setMenu(x)} aria-label="Tipo de serie">{labels[i]}</button>
-              <button className="set-prev" onClick={() => p && updSet(e.uid, x.uid, { kg: kgText(p.kg, unit), reps: String(p.reps) })} disabled={!p}>
+              <button className="set-prev" onClick={() => p && updSet(e.uid, x.uid, { kg: kgText(p.kg, unit), reps: String(p.reps), pre: false })} disabled={!p}>
                 {p ? (p.kg > 0 ? `${kgText(p.kg, unit)} × ${p.reps}` : `PC × ${p.reps}`) : '—'}
               </button>
-              <input className="set-in" inputMode="decimal" value={x.kg} placeholder={p ? kgText(p.kg, unit) : '0'} onFocus={ev => ev.target.select()}
-                onChange={ev => updSet(e.uid, x.uid, { kg: ev.target.value.replace(/[^0-9.,]/g, '') })} aria-label="Peso" />
-              <input className="set-in" inputMode="numeric" value={x.reps} placeholder={e.target && x.type !== 'W' ? `${e.target.min}-${e.target.max}` : p ? String(p.reps) : '0'} onFocus={ev => ev.target.select()}
-                onChange={ev => updSet(e.uid, x.uid, { reps: ev.target.value.replace(/[^0-9]/g, '') })} aria-label="Repeticiones" />
-              {showRir && <input className="set-in rir" inputMode="numeric" value={x.rir ?? ''} placeholder="—" onFocus={ev => ev.target.select()}
+              <input className={`set-in ${x.pre && !x.done ? 'prefilled' : ''}`} inputMode="decimal" value={x.kg} placeholder={p ? kgText(p.kg, unit) : '0'} onFocus={ev => ev.target.select()}
+                onChange={ev => updSet(e.uid, x.uid, { kg: ev.target.value.replace(/[^0-9.,]/g, ''), pre: false })} aria-label="Peso" />
+              <input className={`set-in ${x.pre && !x.done ? 'prefilled' : ''}`} inputMode="numeric" value={x.reps} placeholder={e.target && x.type !== 'W' ? `${e.target.min}-${e.target.max}` : p ? String(p.reps) : '0'} onFocus={ev => ev.target.select()}
+                onChange={ev => updSet(e.uid, x.uid, { reps: ev.target.value.replace(/[^0-9]/g, ''), pre: false })} aria-label="Repeticiones" />
+              {showRir && <input className="set-in rir" inputMode="numeric" value={x.rir ?? ''} placeholder={e.coachSets && e.coachSets[i] && e.coachSets[i].rir != null ? String(e.coachSets[i].rir) : '—'} onFocus={ev => ev.target.select()}
                 onChange={ev => updSet(e.uid, x.uid, { rir: ev.target.value.replace(/[^0-9]/g, '').slice(0, 2) })} aria-label="RIR" />}
               <button className={`set-check ${x.done ? 'on' : ''}`} onClick={() => toggle(x, i)} aria-label={x.done ? 'Desmarcar serie' : 'Marcar serie como hecha'}>
                 {x.pr && x.done ? <Icon name="trophy" size={16} /> : <Icon name="check" size={18} stroke={3} />}

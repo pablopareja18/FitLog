@@ -2,7 +2,8 @@ import { getState, setState, getActive, setActive, getExercise } from './store.j
 import { previousSets, workoutPRs, weeksSinceDeload, isWork } from './stats.js';
 import { increment } from './plan.js';
 import { BASE_LIFTS, startingLoad, roundLoad } from './coach.js';
-import { coachTargetText, queueUpload } from './coachProgram.js';
+import { coachTargetText, queueUpload, queueRemoteDelete, remotePath } from './coachProgram.js';
+import { lastSaveFailed } from './store.js';
 import { uid, todayISO, toUnit, fromUnit, parseNum, roundTo, fmtNum } from './utils.js';
 
 const txt = (kg, unit) => (kg || kg === 0) && kg !== '' ? fmtNum(roundTo(toUnit(kg, unit), unit === 'lb' ? 1 : 0.25), 2).replace(/\./g, '') : '';
@@ -17,6 +18,7 @@ function newSet(from, unit, factor = 1) {
     reps: from && from.reps ? String(from.reps) : '',
     rir: '',
     done: false,
+    pre: !!(from && (from.kg || from.reps)), // propuesto a partir del historial, sin tocar
   };
 }
 
@@ -35,7 +37,8 @@ function buildExercise(exId, count, s, unit, factor, rest, target, plan) {
   // Programa del entrenador: peso y reps exactos de cada serie, sin progresión automática
   if (target.coachSets && target.coachSets.length) {
     const cs = target.coachSets;
-    const sets = cs.map(x => ({ ...newSet(null, unit), kg: x.kg > 0 ? kgText(x.kg, unit) : '', reps: String(x.min) }));
+    // pre: valores propuestos por el entrenador que el usuario aún no ha tocado
+    const sets = cs.map(x => ({ ...newSet(null, unit), kg: x.kg > 0 ? kgText(x.kg, unit) : '', reps: String(x.min), pre: true }));
     const coach = [`Objetivo: ${coachTargetText(cs)}`, target.coachNote].filter(Boolean).join('. ');
     return { ...base, sets, target: { min: target.repMin, max: target.repMax }, suggest: null, suggestFrom: null, coach, coachSets: cs };
   }
@@ -94,15 +97,18 @@ export function startWorkout({ routineId = null, fromWorkout = null } = {}) {
   setActive({
     id: uid('w_'), routineId, name, date: todayISO(), startedAt: Date.now(), unit,
     exercises, restEndsAt: null, restTotal: 0, minimized: false, deload: factor !== 1,
+    ...(s.coachProgram && s.plan && s.plan.coach && routineId && routineId.startsWith('coach_') ? { programa: s.coachProgram.updated } : {}),
   });
 }
 
 export function editWorkout(w) {
   const unit = getState().settings.unit;
   setActive({
-    id: w.id, editing: true, routineId: w.routineId, name: w.name, date: w.date, startedAt: w.startedAt, duration: w.duration, unit, notes: w.notes || '',
+    id: w.id, editing: true, routineId: w.routineId, name: w.name, date: w.date, origDate: w.date, startedAt: w.startedAt, duration: w.duration, unit, notes: w.notes || '',
+    deload: !!w.deload, ...(w.programa ? { programa: w.programa } : {}),
     exercises: w.exercises.map(e => ({
       uid: uid('e'), exId: e.exId, rest: getState().settings.defaultRest, notes: e.notes || '',
+      ...(e.objetivo ? { coachSets: e.objetivo } : {}), ...(e.sustituye ? { replaces: e.sustituye } : {}),
       sets: e.sets.map(x => ({ uid: uid('s'), type: x.type || 'N', kg: kgText(x.kg, unit), reps: String(x.reps || ''), rir: x.rir ?? '', done: true })),
     })),
     restEndsAt: null, minimized: false,
@@ -115,6 +121,7 @@ export function makeExercise(exId) {
 }
 
 export function setHasData(x) {
+  if (x.pre) return false; // lo propuesto sin tocar no cuenta como hecho
   return (parseNum(x.kg) > 0) || (parseNum(x.reps) > 0);
 }
 
@@ -130,6 +137,8 @@ export function activeToWorkout(a, mode = 'done') {
   const exercises = a.exercises.map(e => ({
     exId: e.exId,
     notes: e.notes || '',
+    ...(e.coachSets ? { objetivo: e.coachSets } : {}),
+    ...(e.replaces ? { sustituye: e.replaces } : {}),
     sets: e.sets
       .filter(x => mode === 'all' ? (x.done || setHasData(x)) : x.done)
       .map(x => ({
@@ -146,9 +155,10 @@ export function activeToWorkout(a, mode = 'done') {
     name: (a.name || 'Entreno').trim() || 'Entreno',
     date: a.date || todayISO(),
     startedAt: a.startedAt || null,
-    duration: a.editing ? a.duration : Math.round((Date.now() - a.startedAt) / 1000),
+    duration: a.editing ? a.duration : Math.min(Math.round((Date.now() - a.startedAt) / 1000), 4 * 3600),
     notes: a.notes || '',
     deload: !!a.deload,
+    ...(a.programa ? { programa: a.programa } : {}),
     exercises,
   };
 }
@@ -163,7 +173,10 @@ export function saveActive(mode) {
     ...st,
     workouts: a.editing ? st.workouts.map(x => x.id === w.id ? w : x) : [...st.workouts, w],
   }));
+  // Si no se pudo guardar (memoria llena), el entreno sigue abierto para no perderlo
+  if (lastSaveFailed()) return { failed: true };
   setActive(null);
+  if (a.editing && a.origDate && a.origDate !== w.date) queueRemoteDelete(remotePath('w', { id: w.id, date: a.origDate }));
   queueUpload(w.id);
   return { workout: w, prs, editing: !!a.editing };
 }

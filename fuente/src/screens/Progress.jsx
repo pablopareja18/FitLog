@@ -7,6 +7,8 @@ import { TrendChart, HBars, Sparkline, Heatmap } from '../charts.jsx';
 import { fmtNum, fmtCompact, fmtDate, fmtDuration, toUnit, toISO, addDays, weekStart, todayISO, e1rm, relDate } from '../utils.js';
 import { ExercisePicker, ExerciseFilters, ExerciseList, useFilteredExercises, useExerciseUsage, ExerciseForm } from './ExercisePicker.jsx';
 import { ManualRMSheet } from './ExerciseDetail.jsx';
+import { lastWeeks } from '../stats.js';
+import { ActivityRow } from './Mountain.jsx';
 
 const RANGES = [{ value: 12, label: '3 meses' }, { value: 26, label: '6 meses' }, { value: 52, label: '1 año' }];
 const METRICS = [
@@ -19,11 +21,62 @@ const METRICS = [
 function pct(a, b) { if (!b) return null; return Math.round(((a - b) / b) * 100); }
 function Delta({ now, prev }) {
   const p = pct(now, prev);
-  if (p === null) return <span className="muted">—</span>;
+  // Sin datos comparables (periodo anterior vacío o casi) no se muestra un porcentaje engañoso
+  if (p === null || !prev || Math.abs(p) > 300) return <span className="muted">—</span>;
   return <span className={p >= 0 ? 'up' : 'down'}>{p >= 0 ? '▲' : '▼'} {Math.abs(p)}% vs periodo anterior</span>;
 }
 
 export function ProgressTab({ nav }) {
+  const s = useStore();
+  const [view, setView] = useState('gym');
+  const exBtn = <button className="text-btn" onClick={() => nav.push('exercises')}><Icon name="list" size={16} /> Ejercicios</button>;
+  if (view === 'mtn') return <div className="page"><TopBar title="Progreso" large right={exBtn} /><div className="page-body"><ViewSwitch view={view} setView={setView} /><MountainProgress nav={nav} /></div></div>;
+  return <GymProgress nav={nav} view={view} setView={setView} exBtn={exBtn} />;
+}
+
+function ViewSwitch({ view, setView }) {
+  return <div className="mb12"><Segmented value={view} onChange={setView} options={[{ value: 'gym', label: 'Fuerza' }, { value: 'mtn', label: 'Montaña' }]} /></div>;
+}
+
+function MountainProgress({ nav }) {
+  const s = useStore();
+  const [weeks, setWeeks] = useState(12);
+  const [metric, setMetric] = useState('km');
+  const from = toISO(addDays(weekStart(new Date()), -(weeks - 1) * 7));
+  const acts = s.activities.filter(a => a.date >= from);
+  const tot = { n: acts.length, km: acts.reduce((a, x) => a + (x.km || 0), 0), gain: acts.reduce((a, x) => a + (x.gain || 0), 0), time: acts.reduce((a, x) => a + (x.duration || 0), 0) };
+  const series = useMemo(() => {
+    const ws = lastWeeks(weeks).map(d => toISO(d));
+    const m = Object.fromEntries(ws.map(w => [w, 0]));
+    s.activities.forEach(a => {
+      const k = toISO(weekStart(new Date(a.date + 'T12:00:00')));
+      if (k in m) m[k] += metric === 'km' ? (a.km || 0) : metric === 'gain' ? (a.gain || 0) : (a.duration || 0) / 3600;
+    });
+    return ws.map(d => ({ date: d, value: Math.round(m[d] * 10) / 10 }));
+  }, [s.activities, weeks, metric]);
+  const fmt = v => metric === 'km' ? `${fmtNum(v, 1)} km` : metric === 'gain' ? `${fmtNum(v)} m+` : `${fmtNum(v, 1)} h`;
+  if (!s.activities.length) return <Empty icon="mountain" title="Aún no hay salidas" text="Registra un trail o una ruta desde Hoy (puedes importar el GPX de Suunto) y aquí verás tus kilómetros y desnivel por semana." />;
+  return (
+    <>
+      <Segmented value={weeks} onChange={setWeeks} options={RANGES} />
+      <div className="stat-grid mt16">
+        <Stat label="Salidas" value={tot.n} />
+        <Stat label="Distancia" value={fmtNum(tot.km, 1)} unit="km" />
+        <Stat label="Desnivel +" value={fmtNum(tot.gain)} unit="m" />
+        <Stat label="Tiempo" value={fmtNum(tot.time / 3600, 1)} unit="h" />
+      </div>
+      <Section title={`Por semana · últimas ${weeks}`}>
+        <Chips scroll value={metric} onChange={setMetric} options={[{ value: 'km', label: 'Kilómetros' }, { value: 'gain', label: 'Desnivel +' }, { value: 'time', label: 'Horas' }]} />
+        <div className="card mt12"><TrendChart data={series} type="bar" format={fmt} axisFormat={v => fmtNum(v, 0)} tooltip={d => `Semana del ${fmtDate(d.date)}`} /></div>
+      </Section>
+      <Section title="Últimas salidas">
+        <div className="stack">{[...s.activities].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5).map(a => <ActivityRow key={a.id} a={a} onClick={() => nav.push('activity', { id: a.id })} />)}</div>
+      </Section>
+    </>
+  );
+}
+
+function GymProgress({ nav, view, setView, exBtn }) {
   const s = useStore();
   const unit = s.settings.unit;
   const [weeks, setWeeks] = useState(12);
@@ -67,16 +120,17 @@ export function ProgressTab({ nav }) {
 
   if (s.workouts.length === 0 && s.manualRMs.length === 0) {
     return (
-      <div className="page"><TopBar title="Progreso" large />
-        <div className="page-body"><Empty icon="chart" title="Tu progreso aparecerá aquí" text="Completa tu primer entreno para ver volumen, récords, rachas y mucho más." /></div>
+      <div className="page"><TopBar title="Progreso" large right={exBtn} />
+        <div className="page-body"><ViewSwitch view={view} setView={setView} /><Empty icon="chart" title="Tu progreso aparecerá aquí" text="Completa tu primer entreno para ver volumen, récords, rachas y mucho más." /></div>
       </div>
     );
   }
 
   return (
     <div className="page">
-      <TopBar title="Progreso" large />
+      <TopBar title="Progreso" large right={exBtn} />
       <div className="page-body">
+        <ViewSwitch view={view} setView={setView} />
         <Segmented value={weeks} onChange={setWeeks} options={RANGES} />
 
         <div className="stat-grid mt16">
@@ -179,7 +233,7 @@ export function ProgressTab({ nav }) {
   );
 }
 
-export function ExercisesTab({ nav }) {
+export function ExercisesTab({ nav, onBack }) {
   const s = useStore();
   const usage = useExerciseUsage(s);
   const [q, setQ] = useState('');
@@ -191,7 +245,7 @@ export function ExercisesTab({ nav }) {
   if (mine === 'mine') items = items.filter(e => usage.count[e.id] || e.custom).sort((a, b) => (usage.count[b.id] || 0) - (usage.count[a.id] || 0));
   return (
     <div className="page">
-      <TopBar title="Ejercicios" large right={<button className="icon-btn" onClick={() => setCreating(true)} aria-label="Crear ejercicio"><Icon name="plus" size={24} /></button>} />
+      <TopBar title="Ejercicios" large={!onBack} onBack={onBack} right={<button className="icon-btn" onClick={() => setCreating(true)} aria-label="Crear ejercicio"><Icon name="plus" size={24} /></button>} />
       <div className="page-body">
         <Segmented value={mine} onChange={setMine} options={[{ value: 'all', label: 'Todos' }, { value: 'mine', label: 'Mis ejercicios' }]} />
         <div className="mt12"><ExerciseFilters {...{ q, setQ, muscle, setMuscle, equip, setEquip }} /></div>

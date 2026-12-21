@@ -249,6 +249,7 @@ const routineName = k => NAMES[k] || k;
 // Tarjeta de Inicio
 export function PlanCard({ nav, onCreate }) {
   const s = useStore();
+  const [noteOpen, setNoteOpen] = useState(false);
   if (!s.plan) {
     return (
       <button className="card card-btn plan-card mt16" onClick={onCreate}>
@@ -260,16 +261,29 @@ export function PlanCard({ nav, onCreate }) {
     );
   }
   const plan = s.plan;
-  const info = planToday(plan, s.workouts);
+  const info0 = planToday(plan, s.workouts);
   const rName = id => (s.routines.find(r => r.id === id) || {}).name || 'Rutina eliminada';
   const week = planWeek(plan);
   const deloadWeek = isPlanDeloadWeek(plan);
   const ws = weekStart(new Date());
   const days = Array.from({ length: 7 }, (_, i) => toISO(addDays(ws, i)));
-  const doneOn = d => s.workouts.some(w => w.date === d && plan.schedule.some(x => x.routineId === w.routineId));
   const todayIso = todayISO();
+  // Sesiones hechas esta semana, aunque se hayan cambiado de día
+  const doneThisWeek = new Set(s.workouts.filter(w => w.date >= days[0] && w.date <= days[6]).map(w => w.routineId));
+  const routineDone = id => doneThisWeek.has(id);
+  const doneOn = d => s.workouts.some(w => w.date === d && plan.schedule.some(x => x.routineId === w.routineId));
+  const dow = days.indexOf(todayIso);
+  const pending = plan.schedule.filter(x => !routineDone(x.routineId)).sort((a, b) => ((a.weekday - dow + 7) % 7) - ((b.weekday - dow + 7) % 7));
+  const info = plan.coach ? {
+    today: info0.today && !routineDone(info0.today.routineId) ? info0.today : info0.today,
+    doneToday: info0.today ? routineDone(info0.today.routineId) : false,
+    next: pending[0] ? { ...pending[0], inDays: (pending[0].weekday - dow + 7) % 7 } : null,
+  } : info0;
   const target = info.today && !info.doneToday ? info.today : info.next;
   const targetExists = target && s.routines.some(r => r.id === target.routineId);
+  const mtn = (plan.actividades || []);
+  const mtnDone = d => s.activities.some(a => a.date === d);
+  const nextTxt = n => n ? `Próximo: ${rName(n.routineId)} ${n.inDays === 0 ? 'hoy' : n.inDays === 1 ? 'mañana' : DAY_NAMES_LOWER[n.weekday]}` : (plan.coach ? 'Semana de fuerza completada' : '');
 
   return (
     <div className="card plan-card mt16">
@@ -285,26 +299,34 @@ export function PlanCard({ nav, onCreate }) {
       ) : info.today && info.doneToday ? (
         <>
           <div className="plan-today">Hecho por hoy</div>
-          <div className="plan-sub">{info.next ? `Próximo: ${rName(info.next.routineId)} ${info.next.inDays === 1 ? 'mañana' : DAY_NAMES_LOWER[info.next.weekday]}` : ''}</div>
+          <div className="plan-sub">{nextTxt(info.next)}</div>
         </>
       ) : (
         <>
-          <div className="plan-today">Hoy toca descansar</div>
-          <div className="plan-sub">{info.next ? `Próximo: ${rName(info.next.routineId)} ${info.next.inDays === 1 ? 'mañana' : DAY_NAMES_LOWER[info.next.weekday]}` : ''}</div>
+          <div className="plan-today">{mtn.some(x => x.dia === dow) ? 'Hoy: montaña' : 'Hoy toca descansar'}</div>
+          <div className="plan-sub">{nextTxt(info.next)}</div>
         </>
       )}
-      {plan.coach && plan.note && <div className="plan-sub mt8">{plan.note}</div>}
+      {plan.coach && plan.note && (
+        <div className="plan-sub mt8 plan-note" onClick={() => setNoteOpen(v => !v)}>
+          {noteOpen || plan.note.length <= 120 ? plan.note : `${plan.note.slice(0, 110).trim()}… `}
+          {plan.note.length > 120 && <span className="link">{noteOpen ? ' Menos' : 'Leer más'}</span>}
+        </div>
+      )}
       <div className="plan-week">
         {days.map((d, i) => {
           const e = plan.schedule.find(x => x.weekday === i);
-          const done = e && doneOn(d);
+          const done = (e && (doneOn(d) || (plan.coach && routineDone(e.routineId)))) || (!e && mtnDone(d));
+          const m = !e && mtn.find(x => x.dia === i);
+          const canStart = e && !routineDone(e.routineId) && s.routines.some(r => r.id === e.routineId);
           return (
-            <div key={d} className="pw">
+            <button key={d} className="pw" disabled={!canStart} onClick={() => canStart && guardStart(() => startWorkout({ routineId: e.routineId }))}
+              aria-label={e ? `${WEEKDAYS_S[i]}: ${rName(e.routineId)}` : undefined}>
               <span className="pw-l">{WEEKDAYS_S[i]}</span>
-              <span className={`pw-d ${e ? 'train' : ''} ${done ? 'done' : ''} ${d === todayIso ? 'today' : ''}`}>
-                {done ? <Icon name="check" size={16} stroke={3} /> : e ? shortName(rName(e.routineId)) : ''}
+              <span className={`pw-d ${e ? 'train' : m ? 'mtn' : ''} ${done ? 'done' : ''} ${d === todayIso ? 'today' : ''}`}>
+                {done ? <Icon name="check" size={16} stroke={3} /> : e ? shortName(rName(e.routineId)) : m ? <Icon name="mountain" size={15} /> : ''}
               </span>
-            </div>
+            </button>
           );
         })}
       </div>

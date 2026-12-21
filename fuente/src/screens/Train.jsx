@@ -7,7 +7,8 @@ import { fmtNum, fmtDate, relDate, toUnit, todayISO, toISO, weekStart, addDays, 
 import { startWorkout, routineDiff, updateRoutineFromWorkout, routineFromWorkout } from '../workout.js';
 import { ExercisePicker } from './ExercisePicker.jsx';
 import { PlanCard } from './Plan.jsx';
-import { copyForCoach } from '../coachProgram.js';
+import { MountainCard } from './Mountain.jsx';
+import { copyForCoach, pendingUploads, uploadStatus, getToken } from '../coachProgram.js';
 import { isPlanDeloadWeek, planWeek } from '../plan.js';
 
 export async function guardStart(fn) {
@@ -53,6 +54,8 @@ export function TrainTab({ nav }) {
   const weekDays = Array.from({ length: 7 }, (_, i) => toISO(addDays(ws, i)));
   const thisWeek = s.workouts.filter(w => w.date >= weekDays[0] && w.date <= weekDays[6]);
   const trainedDays = new Set(thisWeek.map(w => w.date));
+  const mountainDays = new Set(s.activities.filter(a => a.date >= weekDays[0] && a.date <= weekDays[6]).map(a => a.date));
+  const [showOld, setShowOld] = useState(false);
   const vol = thisWeek.reduce((a, w) => a + workoutVolume(w), 0);
   const dl = weeksSinceDeload(s.workouts, s.deloads);
   const snoozed = s.deloadSnoozeUntil && s.deloadSnoozeUntil >= todayISO();
@@ -104,15 +107,16 @@ export function TrainTab({ nav }) {
           </div>
           <div className="week-days">
             {weekDays.map((d, i) => (
-              <div key={d} className={`wd ${trainedDays.has(d) ? 'on' : ''} ${d === todayISO() ? 'today' : ''}`}>
+              <div key={d} className={`wd ${trainedDays.has(d) ? 'on' : mountainDays.has(d) ? 'mtn' : ''} ${d === todayISO() ? 'today' : ''}`}>
                 <span className="wd-l">{DAYS_S[i]}</span>
-                <span className="wd-dot">{trainedDays.has(d) ? <Icon name="check" size={14} stroke={3} /> : parseISO(d).getDate()}</span>
+                <span className="wd-dot">{trainedDays.has(d) ? <Icon name="check" size={14} stroke={3} /> : mountainDays.has(d) ? <Icon name="mountain" size={14} stroke={2.4} /> : parseISO(d).getDate()}</span>
               </div>
             ))}
           </div>
         </div>
 
         <PlanCard nav={nav} onCreate={() => nav.push('planWizard')} />
+        <MountainCard nav={nav} />
 
         {dl.inDeload ? (
           <div className="banner amber">
@@ -137,7 +141,7 @@ export function TrainTab({ nav }) {
           </div>
         ) : null}
 
-        <button className="btn btn-primary btn-block btn-lg mt16" onClick={() => guardStart(() => startWorkout({}))}>
+        <button className="btn btn-secondary btn-block mt16" onClick={() => guardStart(() => startWorkout({}))}>
           <Icon name="plus" size={20} stroke={2.5} /> Empezar entreno vacío
         </button>
 
@@ -147,7 +151,11 @@ export function TrainTab({ nav }) {
               action={<div className="stack mt12"><button className="btn btn-primary" onClick={() => nav.push('routine', { id: null })}>Crear rutina</button><button className="btn btn-secondary" onClick={() => setTplOpen(true)}>Ver plantillas</button></div>} />
           ) : (
             <div className="stack">
-              {s.routines.map(r => {
+              {(() => {
+                const isPlan = r => r.planId && s.plan && r.planId === s.plan.id;
+                const planR = s.routines.filter(isPlan), other = s.routines.filter(r => !isPlan(r));
+                const visible = [...planR, ...(showOld || !planR.length ? other : [])];
+                return <>{visible.map(r => {
                 const names = r.exercises.map(e => getExercise(e.exId, s).name);
                 const last = lastByRoutine[r.id];
                 return (
@@ -160,12 +168,16 @@ export function TrainTab({ nav }) {
                       <button className="icon-btn" onClick={() => routineMenu(r)} aria-label="Opciones de rutina"><Icon name="more" size={22} /></button>
                     </div>
                     <div className="routine-ex">{names.slice(0, 4).join(' · ')}{names.length > 4 ? ` y ${names.length - 4} más` : ''}</div>
-                    <button className="btn btn-primary btn-block mt12" onClick={() => guardStart(() => startWorkout({ routineId: r.id }))}>
+                    <button className="btn btn-secondary btn-block mt12" onClick={() => guardStart(() => startWorkout({ routineId: r.id }))}>
                       <Icon name="play" size={16} /> Empezar
                     </button>
                   </div>
                 );
               })}
+                {planR.length > 0 && other.length > 0 && (
+                  <button className="btn btn-ghost btn-block" onClick={() => setShowOld(v => !v)}>{showOld ? 'Ocultar otras rutinas' : `Ver otras rutinas (${other.length})`}</button>
+                )}</>;
+              })()}
               <button className="btn btn-ghost btn-block" onClick={() => setTplOpen(true)}><Icon name="layers" size={18} /> Añadir desde plantillas</button>
             </div>
           )}
@@ -409,6 +421,7 @@ export function WorkoutSummary({ result, onClose, onOpenWorkout }) {
         {!w.routineId && !saved && (
           <button className="btn btn-secondary btn-block mt12" onClick={() => { routineFromWorkout(w); setSaved(true); toast('Guardado como rutina'); }}><Icon name="list" size={18} /> Guardar como rutina</button>
         )}
+        <SendStatus />
         <button className="btn btn-secondary btn-block mt16" onClick={async () => { const r = await copyForCoach(w); toast(r === 'copied' ? 'Copiado. Pégalo en el chat del entrenador' : r ? 'Listo' : 'No se pudo copiar'); }}><Icon name="copy" size={18} /> Copiar para el entrenador</button>
         <button className="btn btn-primary btn-block btn-lg mt12" onClick={onClose}>Hecho</button>
         <button className="btn btn-ghost btn-block mt8" onClick={() => onOpenWorkout(w.id)}>Ver detalle</button>
@@ -416,4 +429,14 @@ export function WorkoutSummary({ result, onClose, onOpenWorkout }) {
       </div>
     </div>
   );
+}
+
+// Estado del envío al entrenador tras terminar
+function SendStatus() {
+  const [, tick] = useState(0);
+  React.useEffect(() => { const t = setInterval(() => tick(x => x + 1), 1000); const end = setTimeout(() => clearInterval(t), 20000); return () => { clearInterval(t); clearTimeout(end); }; }, []);
+  if (!getToken()) return <div className="banner mt16"><Icon name="info" size={20} /><div className="grow banner-s">Envío automático sin conectar: actívalo en Perfil → Entrenador.</div></div>;
+  const pend = pendingUploads(), st = uploadStatus();
+  const txt = pend === 0 ? 'Enviado al entrenador' : st === 'auth' ? 'No se pudo enviar: la clave de GitHub ha caducado o no tiene permiso. Renuévala en Perfil.' : st === 'net' ? 'Sin conexión: se enviará solo cuando vuelvas a tener red.' : 'Enviando al entrenador…';
+  return <div className={`banner mt16 ${st === 'auth' && pend ? 'amber' : ''}`}><Icon name={pend === 0 ? 'check' : 'upload'} size={20} /><div className="grow banner-s">{txt}</div></div>;
 }
