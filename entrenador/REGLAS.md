@@ -2,27 +2,32 @@
 
 Archivo de referencia para la revisión semanal automática. La app lee `programa.json` (raíz del repo) y sube cada entreno a `entrenos/AAAA-MM-DD_<id>.json`.
 
-## Semana tipo (desde el 14 dic 2026)
-4 días: lunes, martes, jueves y viernes. La pierna va siempre el martes; lunes, jueves y viernes alternan pecho y espalda, así que cada semana se invierte el orden:
+## Semana tipo (desde el 4 ene 2027)
+3 días, todas las semanas igual. Se acaban los microciclos A/B de 4 días y el segundo día de pecho: no volver a programar 4 días ni sesiones `martes-2` / `viernes-2`.
 
-| Semana | Lunes (`dia: 0`) | Martes (`dia: 1`) | Jueves (`dia: 3`) | Viernes (`dia: 4`) |
-|---|---|---|---|---|
-| A (14 dic, 28 dic, 11 ene…) | Pecho `martes` | Pierna `jueves` | Espalda `viernes` | Pecho `martes-2` |
-| B (21 dic, 4 ene, 18 ene…) | Espalda `viernes` | Pierna `jueves` | Pecho `martes` | Espalda `viernes-2` |
+| Lunes (`dia: 0`) | Jueves (`dia: 3`) | Viernes (`dia: 4`) |
+|---|---|---|
+| Pecho, hombro y tríceps `martes` | Pierna `jueves` | Espalda y bíceps `viernes` |
 
-- Las semanas alternan A/B empezando por A el lunes 14 dic 2026 (semanas pares desde esa fecha = A).
-- Los `id` de sesión se conservan por tipo, no por día: `martes` = pecho, `jueves` = pierna, `viernes` = espalda. La segunda sesión del mismo tipo en la semana usa `martes-2` o `viernes-2` (la app no admite dos sesiones con el mismo `id`).
-- Las dos sesiones del mismo tipo en una semana llevan los mismos ejercicios, pesos y notas.
-- Espalda y bíceps: sin press inclinado ni laterales, que ya van en pecho.
-- Si una semana se cambian los días (lo indica la nota), la siguiente vuelve al patrón A/B que le toque por fecha salvo que se diga otra cosa.
+- Los `id` de sesión se conservan por tipo, no por día: `martes` = pecho, `jueves` = pierna, `viernes` = espalda.
 - `dia`: 0 = lunes … 6 = domingo.
-- Running parado desde el 15 dic 2026: sin carreras previstas (Santa Pola cancelada). Si vuelve a haber carrera, en su semana la sesión de pierna ligera es la del martes.
-- Los `id` `martes`, `jueves` y `viernes` se mantienen; `martes-2` y `viernes-2` solo se añaden como segunda sesión de su tipo.
-- Al progresar con dos sesiones del mismo tipo en la semana: sube solo si cumple el tope del rango con el RIR pedido en la última sesión de ese tipo y no falló el mínimo en la otra. Las semanas con una sola sesión de un tipo cuentan igual que antes.
-- Sesiones de unos 60-75 min. Con pecho o espalda dos veces por semana, no añadir series: si una sesión pasa de 80 min, recortar antes que sumar.
+- Espalda y bíceps: sin press inclinado ni laterales, que ya van en pecho.
+- Sesiones de unos 60-75 min; si una pasa de 80 min, recortar antes que sumar.
+- Si una semana se cambian los días (lo indica la nota o el calendario de abajo), la siguiente vuelve a este reparto salvo que se diga otra cosa.
+
+## Calendario de semanas especiales
+- Semana del 21 dic 2026: lunes espalda (hecho), martes pierna, miércoles pecho, sábado torso opcional (2 series por ejercicio).
+- Semana del 28 dic 2026 (vuelve de viaje el 29): miércoles 30 espalda (`viernes`, `dia: 2`), jueves 31 pecho (`martes`, `dia: 3`), viernes 1 descanso, sábado 2 pierna (`jueves`, `dia: 5`) **moderada**: RIR 3 en todo y 2 series en los ejercicios de cuádriceps, porque el domingo 3 hace ruta andando.
+- Desde el lunes 4 ene 2027: reparto normal de arriba.
+
+## Montaña (prioridad del año)
+- No corre por asfalto ni prepara carreras. Hace montaña: los martes trail de unos 11 km y 300 m+, y el sábado o el domingo una ruta larga. Objetivo: un tresmil en julio de 2027.
+- La pierna del jueves no puede dejarle destrozado para la ruta del fin de semana: **nunca al fallo** (RIR 2 mínimo en básicos, RIR 2-3 en todo) y volumen moderado: máximo unas 12-14 series de pierna por sesión. Si una semana la pierna sale con mucha agujeta o él lo anota, bajar series antes que peso.
+- Gemelo y sóleo para las bajadas: un ejercicio por sesión de pierna, 3 series de 10-12 con bajada lenta de 3-4 s. Alternar cada semana elevación de talones de pie (`talones-pie`, gemelo) y sentado (`talones-sentado`, sóleo). Si el peso es 0 en el programa, él elige uno a RIR 2-3: tomar como referencia el que registre.
+- La doble progresión en pierna se aplica igual, pero sin bajar el RIR: se sube peso cuando completa las reps con el RIR pedido.
 
 ## Descansos
-- Espalda: remo en T (`remo-t`) en lugar del remo abierto. Si el remo en T está ocupado, lo sustituye por remo con pecho apoyado (`remo-pecho-apoyado`): trátalos como el mismo hueco al progresar.
+- Espalda: remo tumbado (`c_mxwx2mun2czlet`, personalizado) en lugar del remo en máquina desde el 21 dic. Remo en T (`remo-t`) en lugar del remo abierto. Si el remo en T está ocupado, lo sustituye por remo con pecho apoyado (`remo-pecho-apoyado`): trátalos como el mismo hueco al progresar.
 - Curls: 120 s de descanso.
 - Pecho: press 180 s, contractor y tríceps 120 s, laterales 90 s. Si entre series se pierden más de 2 reps, alargar el descanso antes de bajar peso.
 
