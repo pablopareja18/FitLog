@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-20T19:37",
+  "actualizado": "2026-12-21T09:01",
   "semana": "Semana del 21 dic",
   "inicio": "2026-12-21",
-  "nota": "Vuelta a la carga tras la descarga (semana 1). Semana B: lunes espalda, martes pierna, jueves pecho, viernes espalda. Pesos de antes de la descarga, sin subidas. Pierna vuelve con los últimos pesos hechos (26 nov) y RIR 3. Si el gimnasio cierra el 24 o el 25, sáltate esa sesión y no la acumules. Apunta el RIR en todas las series.",
+  "nota": "Semana 1 de carga tras la descarga, con los días cambiados por Pablo: lunes espalda (hecho), martes pierna, miércoles pecho y sábado torso opcional (2 series por ejercicio). Pesos de antes de la descarga; la pierna vuelve con los últimos pesos hechos (26 nov) a RIR 3. Si el sábado no vas, no pasa nada: no se acumula. Apunta el RIR en todas las series.",
   "sesiones": [
     {
       "id": "viernes",
@@ -322,7 +322,7 @@
     },
     {
       "id": "martes",
-      "dia": 3,
+      "dia": 2,
       "nombre": "Pecho, hombro y tríceps",
       "ejercicios": [
         {
@@ -484,13 +484,36 @@
     },
     {
       "id": "viernes-2",
-      "dia": 4,
-      "nombre": "Espalda y bíceps",
+      "dia": 5,
+      "nombre": "Torso (opcional)",
       "ejercicios": [
+        {
+          "id": "press-pecho-maquina",
+          "descanso": 180,
+          "nota": "Opcional: 2 series. 7 dic: 95x10 y 95x7 (las dos a RIR 0), 80x8. Top set a 95 cortando en RIR 1 real; las de 80 tienen que llegar a 10 para subir",
+          "series": [
+            {
+              "kg": 95,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1"
+            },
+            {
+              "kg": 80,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            }
+          ]
+        },
         {
           "id": "jalon-pecho",
           "descanso": 150,
-          "nota": "10 dic 8-8-8, las tres a RIR 0. Mismo peso: corta en RIR 1 y busca 9-10",
+          "nota": "Opcional: 2 series. 10 dic 8-8-8, las tres a RIR 0. Mismo peso: corta en RIR 1 y busca 9-10",
           "series": [
             {
               "kg": 65,
@@ -507,6 +530,21 @@
                 10
               ],
               "rir": "1-2"
+            }
+          ]
+        },
+        {
+          "id": "press-inclinado-maquina",
+          "descanso": 180,
+          "nota": "Opcional: 2 series. 7 dic: 70x10, 70x7, 60x7. Una serie a 70 y dos a 60 buscando 8-10; 180 s completos",
+          "series": [
+            {
+              "kg": 70,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1"
             },
             {
               "kg": 60,
@@ -519,126 +557,48 @@
           ]
         },
         {
-          "id": "remo-maquina",
+          "id": "c_mxwx2mun2czlet",
           "descanso": 150,
-          "nota": "10 dic: 80x8 con técnica regular y luego 50x10 y 50x8. 75/65 con técnica limpia y 8-10",
+          "nota": "Opcional: 2 series. 21 dic 80x8, 80x8, 80x7. Mismo peso; busca 8-10 en las dos",
           "series": [
             {
-              "kg": 75,
+              "kg": 80,
               "reps": [
                 8,
                 10
+              ],
+              "rir": "1-2"
+            },
+            {
+              "kg": 80,
+              "reps": [
+                8,
+                10
+              ],
+              "rir": "1-2"
+            }
+          ]
+        },
+        {
+          "id": "elevaciones-laterales",
+          "descanso": 90,
+          "nota": "Opcional: 2 series. 7 dic 14-12-12. Cuando hagas 3x15 con técnica limpia subimos",
+          "series": [
+            {
+              "kg": 10,
+              "reps": [
+                12,
+                15
               ],
               "rir": "1"
             },
             {
-              "kg": 65,
+              "kg": 10,
               "reps": [
-                8,
-                10
+                12,
+                15
               ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 65,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "remo-t",
-          "descanso": 150,
-          "nota": "10 dic 40x8 y 40x8. 3x10 antes de subir. Si está ocupado, remo con pecho apoyado a 50",
-          "series": [
-            {
-              "kg": 40,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 40,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 40,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "curl-predicador",
-          "descanso": 120,
-          "nota": "10 dic 10-10-10 (RIR 3-1-0). Mismo peso; 12 en las 3 para subir. 120 s",
-          "series": [
-            {
-              "kg": 35,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 35,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 35,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "curl-martillo",
-          "descanso": 120,
-          "nota": "10 dic 10-9-8. Mismo peso; busca 10 en las 3",
-          "series": [
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            },
-            {
-              "kg": 12.5,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
+              "rir": "1"
             }
           ]
         }
