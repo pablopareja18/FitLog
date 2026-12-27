@@ -1,18 +1,18 @@
 {
-  "actualizado": "2026-12-21T14:00",
-  "semana": "Semana del 21 dic",
-  "inicio": "2026-12-21",
-  "nota": "Semana 1 de carga tras la descarga, con los días cambiados por Pablo: lunes espalda (hecho), martes pierna, miércoles pecho y sábado torso opcional (2 series por ejercicio). Pesos de antes de la descarga; la pierna vuelve con los últimos pesos hechos (26 nov) a RIR 3. Si el sábado no vas, no pasa nada: no se acumula. Apunta el RIR en todas las series. Pierna sin llegar al fallo: este año la prioridad es la montaña.",
+  "actualizado": "2026-12-27T19:45",
+  "semana": "Semana del 28 dic",
+  "inicio": "2026-12-28",
+  "nota": "Semana corta por el viaje: miércoles espalda, jueves pecho y sábado pierna moderada (RIR 3 y 2 series) porque el domingo hay ruta. Pesos sin cambios: de la semana pasada solo se registró la espalda del lunes, así que se repiten; apunta el RIR en todas las series.",
   "sesiones": [
     {
       "id": "viernes",
-      "dia": 0,
+      "dia": 2,
       "nombre": "Espalda y bíceps",
       "ejercicios": [
         {
           "id": "jalon-pecho",
           "descanso": 150,
-          "nota": "10 dic 8-8-8, las tres a RIR 0. Mismo peso: corta en RIR 1 y busca 9-10",
+          "nota": "21 dic 65x8, 60x8 y 50x8 con prisa. Mismo peso: 60 en las dos últimas, descanso completo y busca 9-10",
           "series": [
             {
               "kg": 65,
@@ -41,12 +41,12 @@
           ]
         },
         {
-          "id": "remo-maquina",
+          "id": "c_mxwx2mun2czlet",
           "descanso": 150,
-          "nota": "10 dic: 80x8 con técnica regular y luego 50x10 y 50x8. 75/65 con técnica limpia y 8-10",
+          "nota": "Remo tumbado en lugar del remo en máquina. 21 dic 80x8, 8, 7. Mismo peso; 10 en las 3 para subir",
           "series": [
             {
-              "kg": 75,
+              "kg": 80,
               "reps": [
                 8,
                 10
@@ -54,7 +54,7 @@
               "rir": "1"
             },
             {
-              "kg": 65,
+              "kg": 80,
               "reps": [
                 8,
                 10
@@ -62,7 +62,7 @@
               "rir": "1-2"
             },
             {
-              "kg": 65,
+              "kg": 80,
               "reps": [
                 8,
                 10
@@ -74,7 +74,7 @@
         {
           "id": "remo-t",
           "descanso": 150,
-          "nota": "10 dic 40x8 y 40x8. 3x10 antes de subir. Si está ocupado, remo con pecho apoyado a 50",
+          "nota": "21 dic 40x8, 8, 6. 3x10 antes de subir. Si está ocupado, remo con pecho apoyado a 50",
           "series": [
             {
               "kg": 40,
@@ -105,7 +105,7 @@
         {
           "id": "curl-predicador",
           "descanso": 120,
-          "nota": "10 dic 10-10-10 (RIR 3-1-0). Mismo peso; 12 en las 3 para subir. 120 s",
+          "nota": "21 dic 10-10-10. Mismo peso; 12 en las 3 para subir. 120 s",
           "series": [
             {
               "kg": 35,
@@ -136,7 +136,7 @@
         {
           "id": "curl-martillo",
           "descanso": 120,
-          "nota": "10 dic 10-9-8. Mismo peso; busca 10 en las 3",
+          "nota": "21 dic 8-8-6. Mismo peso y 120 s completos; busca 10 en las 3",
           "series": [
             {
               "kg": 12.5,
@@ -161,191 +161,6 @@
                 10
               ],
               "rir": "1-2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "jueves",
-      "dia": 1,
-      "nombre": "Pierna",
-      "ejercicios": [
-        {
-          "id": "sentadilla",
-          "descanso": 180,
-          "nota": "Vuelta tras casi 4 semanas sin pierna: tu último peso hecho (26 nov, 65x5x3 a RIR 3). Si sale a RIR 3 o más, la próxima 67,5-70",
-          "series": [
-            {
-              "kg": 65,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 65,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 65,
-              "reps": [
-                5,
-                5
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "peso-muerto-rumano",
-          "descanso": 150,
-          "nota": "Último peso hecho: 65x6x3 a RIR 6. Saldrá cómodo: no añadas peso esta semana",
-          "series": [
-            {
-              "kg": 65,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 65,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 65,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "sentadilla-bulgara",
-          "descanso": 120,
-          "nota": "Último peso hecho: 30x6x2. Apunta el RIR",
-          "series": [
-            {
-              "kg": 30,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 30,
-              "reps": [
-                6,
-                6
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "prensa",
-          "descanso": 120,
-          "nota": "Última 8-10-10 a 80. Las 3 series a 9. Apunta el RIR",
-          "series": [
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                9,
-                9
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "extension-cuadriceps",
-          "descanso": 90,
-          "nota": "Última 35x12x3. Apunta el RIR",
-          "series": [
-            {
-              "kg": 35,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 35,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "3"
-            },
-            {
-              "kg": 35,
-              "reps": [
-                11,
-                11
-              ],
-              "rir": "3"
-            }
-          ]
-        },
-        {
-          "id": "talones-pie",
-          "descanso": 90,
-          "nota": "Bajada lenta de 3-4 s y pausa abajo. Elige un peso que te deje 2-3 reps en reserva y apúntalo: la semana que viene lo ajustamos",
-          "series": [
-            {
-              "kg": 0,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "2-3"
-            },
-            {
-              "kg": 0,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "2-3"
-            },
-            {
-              "kg": 0,
-              "reps": [
-                10,
-                12
-              ],
-              "rir": "2-3"
             }
           ]
         }
@@ -353,13 +168,13 @@
     },
     {
       "id": "martes",
-      "dia": 2,
+      "dia": 3,
       "nombre": "Pecho, hombro y tríceps",
       "ejercicios": [
         {
           "id": "press-pecho-maquina",
           "descanso": 180,
-          "nota": "7 dic: 95x10 y 95x7 (las dos a RIR 0), 80x8. Top set a 95 cortando en RIR 1 real; las de 80 tienen que llegar a 10 para subir",
+          "nota": "Último de carga (7 dic): 95x10 y 95x7 (RIR 0), 80x8. Top set a 95 cortando en RIR 1 real; las de 80 tienen que llegar a 10 para subir",
           "series": [
             {
               "kg": 95,
@@ -390,7 +205,7 @@
         {
           "id": "press-inclinado-maquina",
           "descanso": 180,
-          "nota": "7 dic: 70x10, 70x7, 60x7. Una serie a 70 y dos a 60 buscando 8-10; 180 s completos",
+          "nota": "Último de carga (7 dic): 70x10, 70x7, 60x7. Una a 70 y dos a 60 buscando 8-10; 180 s completos",
           "series": [
             {
               "kg": 70,
@@ -421,7 +236,7 @@
         {
           "id": "contractor-pecho",
           "descanso": 120,
-          "nota": "7 dic 13-8-8: la 1ª a RIR 1-2, no más, para no perder 5 reps. No abras más allá de la línea del pecho",
+          "nota": "7 dic 13-8-8: la 1ª a RIR 1-2, no más. No abras más allá de la línea del pecho",
           "series": [
             {
               "kg": 47,
@@ -514,122 +329,153 @@
       ]
     },
     {
-      "id": "viernes-2",
+      "id": "jueves",
       "dia": 5,
-      "nombre": "Torso (opcional)",
+      "nombre": "Pierna",
       "ejercicios": [
         {
-          "id": "press-pecho-maquina",
+          "id": "sentadilla",
           "descanso": 180,
-          "nota": "Opcional: 2 series. 7 dic: 95x10 y 95x7 (las dos a RIR 0), 80x8. Top set a 95 cortando en RIR 1 real; las de 80 tienen que llegar a 10 para subir",
-          "series": [
-            {
-              "kg": 95,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 80,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "jalon-pecho",
-          "descanso": 150,
-          "nota": "Opcional: 2 series. 10 dic 8-8-8, las tres a RIR 0. Mismo peso: corta en RIR 1 y busca 9-10",
+          "nota": "Moderada: mañana hay ruta. Último peso hecho (26 nov) 65x5x3. Solo 2 series a RIR 3",
           "series": [
             {
               "kg": 65,
               "reps": [
-                8,
-                10
+                5,
+                5
               ],
-              "rir": "1"
+              "rir": "3"
             },
             {
-              "kg": 60,
+              "kg": 65,
               "reps": [
-                8,
-                10
+                5,
+                5
               ],
-              "rir": "1-2"
+              "rir": "3"
             }
           ]
         },
         {
-          "id": "press-inclinado-maquina",
-          "descanso": 180,
-          "nota": "Opcional: 2 series. 7 dic: 70x10, 70x7, 60x7. Una serie a 70 y dos a 60 buscando 8-10; 180 s completos",
-          "series": [
-            {
-              "kg": 70,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1"
-            },
-            {
-              "kg": 60,
-              "reps": [
-                8,
-                10
-              ],
-              "rir": "1-2"
-            }
-          ]
-        },
-        {
-          "id": "c_mxwx2mun2czlet",
+          "id": "peso-muerto-rumano",
           "descanso": 150,
-          "nota": "Opcional: 2 series. 21 dic 80x8, 80x8, 80x7. Mismo peso; busca 8-10 en las dos",
+          "nota": "Último hecho 65x6x3 a RIR 6. 2 series sin añadir peso: más de 5 semanas sin pierna y ruta mañana",
           "series": [
             {
-              "kg": 80,
+              "kg": 65,
               "reps": [
-                8,
-                10
+                6,
+                6
               ],
-              "rir": "1-2"
+              "rir": "3"
             },
             {
-              "kg": 80,
+              "kg": 65,
               "reps": [
-                8,
-                10
+                6,
+                6
               ],
-              "rir": "1-2"
+              "rir": "3"
             }
           ]
         },
         {
-          "id": "elevaciones-laterales",
-          "descanso": 90,
-          "nota": "Opcional: 2 series. 7 dic 14-12-12. Cuando hagas 3x15 con técnica limpia subimos",
+          "id": "sentadilla-bulgara",
+          "descanso": 120,
+          "nota": "Último hecho 30x6x2. Apunta el RIR",
           "series": [
             {
-              "kg": 10,
+              "kg": 30,
               "reps": [
-                12,
-                15
+                6,
+                6
               ],
-              "rir": "1"
+              "rir": "3"
             },
             {
-              "kg": 10,
+              "kg": 30,
               "reps": [
-                12,
-                15
+                6,
+                6
               ],
-              "rir": "1"
+              "rir": "3"
+            }
+          ]
+        },
+        {
+          "id": "prensa",
+          "descanso": 120,
+          "nota": "Última 8-10-10 a 80. 2 series a 9. Apunta el RIR",
+          "series": [
+            {
+              "kg": 80,
+              "reps": [
+                9,
+                9
+              ],
+              "rir": "3"
+            },
+            {
+              "kg": 80,
+              "reps": [
+                9,
+                9
+              ],
+              "rir": "3"
+            }
+          ]
+        },
+        {
+          "id": "extension-cuadriceps",
+          "descanso": 90,
+          "nota": "Última 35x12x3. 2 series. Apunta el RIR",
+          "series": [
+            {
+              "kg": 35,
+              "reps": [
+                11,
+                11
+              ],
+              "rir": "3"
+            },
+            {
+              "kg": 35,
+              "reps": [
+                11,
+                11
+              ],
+              "rir": "3"
+            }
+          ]
+        },
+        {
+          "id": "talones-pie",
+          "descanso": 90,
+          "nota": "Gemelo de pie (la semana pasada no se hizo). Bajada lenta de 3-4 s y pausa abajo. Elige un peso a RIR 2-3 y apúntalo",
+          "series": [
+            {
+              "kg": 0,
+              "reps": [
+                10,
+                12
+              ],
+              "rir": "2-3"
+            },
+            {
+              "kg": 0,
+              "reps": [
+                10,
+                12
+              ],
+              "rir": "2-3"
+            },
+            {
+              "kg": 0,
+              "reps": [
+                10,
+                12
+              ],
+              "rir": "2-3"
             }
           ]
         }
@@ -641,13 +487,13 @@
       "dia": 1,
       "tipo": "trail",
       "nombre": "Trail ~11 km, 300 m+",
-      "nota": "Hoy también hay pierna: haz la pierna antes o el trail suave."
+      "nota": "Opcional: vuelves de viaje hoy. Si no te da, no se recupera otro día."
     },
     {
       "dia": 6,
       "tipo": "ruta",
-      "nombre": "Ruta larga",
-      "nota": "Si el sábado haces el torso opcional, la ruta mejor el domingo."
+      "nombre": "Ruta larga andando",
+      "nota": "El sábado hay pierna moderada: ve a ritmo cómodo y apunta km, desnivel y RPE."
     }
   ]
 }
